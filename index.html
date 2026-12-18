@@ -277,7 +277,7 @@ body.kbon .toast{bottom:calc(268px + env(safe-area-inset-bottom))}
 .tmr{margin:4px 0 8px}.tbar.late i{background:var(--mute)}.tbar.paused i{opacity:.5}
 .tnudge{text-align:center;font-weight:800;color:var(--coralD);min-height:20px;font-size:15px}
 .dtm{display:inline-block;font-weight:800;font-size:13px;color:var(--mute)}
-.dtcard{padding:10px 14px;text-align:center}.dtcard .dtm{font-size:15px;color:var(--ink)}
+.dtcard{padding:10px 14px;text-align:center}.wkrow{display:flex;justify-content:center;gap:6px;margin:8px 0 4px}.wkd{display:flex;flex-direction:column;align-items:center;min-width:30px;padding:3px 2px;border-radius:10px}.wkd b{font-size:18px;line-height:1.2}.wkd small{font-size:11px;color:var(--mute)}.wkd.tdy{background:rgba(255,200,0,.18)}.dtcard .dtm{font-size:15px;color:var(--ink)}
 .dtb{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}.dtb i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--coral));transition:width .5s}
 .voice.err{color:#b3261e}.voice.ok{color:#0f6d36}
 .dhead .dtm{flex-basis:100%;text-align:center}
@@ -471,6 +471,7 @@ function typeHTML(live){const c=S.settings.kb==='custom';
   return (c?`<div class="ansbox" dir="ltr" aria-label="התשובה שלך"><span id="ansv"></span><i class="caret"></i></div>`:
   `<form id="ansform" class="ansform" dir="ltr" autocomplete="off"><input id="ansin" name="w${Date.now()}" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-label="כתבי כאן את המילה"><button class="btn green">בדיקה ✓</button></form>${live?'<div class="mirror" id="mirror" dir="ltr"></div>':''}`)+
   (live?'<div class="livetip">כל אות נבדקת מיד: ירוק = נכון, אדום = לתקן</div><div class="lhint" id="lhint"></div>':'')+
+  (SRC?'<button class="kbt" data-act="spellMic">🎤 לאיית בקול</button>':'')+
   `<button class="kbt" data-act="kbswap">${c?'⌨️ להקליד במקלדת של הטלפון':'🔤 לחזור למקלדת של האפליקציה'}</button>`}
 function handHTML(){return `<div class="tools">${PENS.map(c=>`<button class="pen${!erasing&&pen===c?' on':''}" data-pen="${c}" style="background:${c}" aria-label="צבע עט"></button>`).join('')}<button class="tool${erasing?' on':''}" data-act="eraser">🧽 מחק</button><button class="tool" data-act="clearCv">🗑️ נקה לוח</button></div>
   <div class="cvwrap lines"><canvas id="cv" aria-label="לוח כתיבה"></canvas></div><button class="btn green wide big" data-act="handDone">סיימתי לכתוב – הצג בדיקה</button>`}
@@ -850,10 +851,11 @@ function vList(){const c=counts();
   ${c.all?`<label class="fld">שם הרשימה<input id="lname" value="${esc(S.name)}" placeholder="למשל: הכתבה – יחידה 4"></label>
   <ul class="wl">${S.words.map(w=>`<li><div class="wi"><span class="en" dir="ltr">${esc(w.en)}</span><span class="tr">${esc(w.he)}</span><span class="st st-${w.st}">${ST[w.st]}</span>${w.trick?'<span class="tr" title="יש טריק">🧠</span>':''}${w.sent?'<span class="tr" title="יש משפט">💬</span>':''}</div><div class="wa">${recUrl[w.id]?`<button class="x recd" data-play="${esc(w.id)}" aria-label="השמעת ההקלטה">▶️</button><button class="x" data-unrec="${esc(w.id)}" aria-label="מחיקת ההקלטה">🔇</button>`:`<button class="x" data-rec="${esc(w.id)}" aria-label="הקלטת קול הורה">🎤</button>`}<button class="x" data-edit="${esc(w.id)}" aria-label="עריכה">✏️</button><button class="x" data-del="${esc(w.id)}" aria-label="מחיקה">✕</button></div></li>`).join('')}</ul>
   <p class="help" style="margin-top:10px">🎤 אפשר להקליט את הקול שלכם לכל מילה. 🧠 = יש טריק זכירה · 💬 = יש משפט למשחק ההשלמה.</p>`:''}</section>
-  <section class="card"><h3>הדבקת רשימה שלמה</h3><p class="help">מילה בכל שורה, או מופרדות בפסיקים. אפשר להוסיף תרגום אחרי מקף ומשפט אחרי קו אנכי: <span class="en" dir="ltr">friend - חבר | She is my best ___</span></p><textarea id="addtxt" rows="6" dir="auto" placeholder="apple - תפוח | I eat an ___ every day&#10;banana - בננה&#10;orange"></textarea><button class="btn sky wide" data-act="add">הוספת כל המילים ➕</button></section>
+  <section class="card"><h3>הדבקת רשימה שלמה</h3><p class="help">מילה בכל שורה, או מופרדות בפסיקים. אפשר להוסיף תרגום אחרי מקף ומשפט אחרי קו אנכי: <span class="en" dir="ltr">friend - חבר | She is my best ___</span></p><textarea id="addtxt" rows="6" dir="auto" placeholder="apple - תפוח | I eat an ___ every day&#10;banana - בננה&#10;orange"></textarea><button class="btn sky wide" data-act="add">הוספת כל המילים ➕</button><label class="btn ghost wide file" style="margin-top:8px">📷 צילום הדף מהמורה<input type="file" id="ocrfile" accept="image/*" capture="environment" hidden></label><p class="help" id="ocrst"></p></section>
   ${c.all?`<button class="btn danger wide big" data-act="reset">🧹 רשימה חדשה (איפוס)</button><p class="small center" style="margin-top:8px">מוחק את כל המילים, ההקלטות וההתקדמות – לקראת ההכתבה של השבוע הבא.</p>`:''}
   <button class="btn ghost wide" data-act="restoreSet">↻ טעינת רשימת השבוע מחדש</button>`;
   const ln=$('#lname');if(ln)ln.onchange=e=>{S.name=e.target.value.trim();save()};
+  const of=$('#ocrfile');if(of)of.onchange=e=>{const f=e.target.files[0];e.target.value='';ocrPhoto(f)};
   $('#one').onsubmit=e=>{e.preventDefault();const en=$('#oneEn').value,h=$('#oneHe').value.trim(),se=$('#oneSe').value.trim();
     if(!/[a-z]/i.test(en)){toast('כתבו מילה באנגלית ✍️');return}
     const ws=parse(`${en} - ${h}${se?' | '+se:''}`,S.words.map(w=>norm(w.en)));if(!ws.length){toast('המילה כבר ברשימה 🙂');return}
@@ -887,6 +889,7 @@ function openSettings(){const s=S.settings;
   $('#sheetin').innerHTML=`<div class="sh"><h2>⚙️ הגדרות הורים</h2><button class="ico" data-act="closeSheet" aria-label="סגירה">✕</button></div>
   <label class="fld">שם הילדה (יופיע בברכה ובתעודה)<input id="kid" value="${esc(S.kid)}" maxlength="20"></label>
   <label class="fld">תאריך ההכתבה (יופיע כספירה לאחור)<input type="date" id="tdate" value="${esc(S.testDate||'')}"></label>
+  <label class="fld">פרס השבוע (אחרי ${PRIZE_GOAL} ימים עם כוכב, לא חובה)<input id="prize" value="${esc(S.prize||'')}" maxlength="60" placeholder="למשל: גלידה בשישי 🍦"></label>
   <div class="tg"><span>צלילי עידוד</span><button class="tgl" data-tgl="sound" aria-pressed="${!s.mute}" aria-label="צלילי עידוד"></button></div>
   <div class="tg"><span>השמעה אוטומטית של המילה בכל כרטיס</span><button class="tgl" data-tgl="auto" aria-pressed="${!!s.auto}" aria-label="השמעה אוטומטית"></button></div>
   <div class="tg"><span>מקלדת האפליקציה (מומלץ בטלפון – בלי הצעות איות שמגלות את התשובה)</span><button class="tgl" data-tgl="kb" aria-pressed="${s.kb==='custom'}" aria-label="מקלדת האפליקציה"></button></div>
@@ -899,7 +902,7 @@ function openSettings(){const s=S.settings;
   <div class="two"><button class="btn green" data-act="importTxt">שחזור מהטקסט</button><label class="btn ghost file">טעינה מקובץ<input type="file" id="bkfile" accept=".json,.txt,application/json,text/plain" hidden></label></div>
   ${v8Settings()}<h3 style="margin-top:18px">התקדמות</h3><button class="btn sky wide" data-act="report">📊 דוח התקדמות</button><button class="btn danger wide" data-act="resetProgress">איפוס התקדמות (המילים נשארות)</button>`;
   $('#sheet').hidden=false;
-  $('#kid').oninput=e=>{S.kid=e.target.value.trim();save()};$('#tdate').onchange=e=>{S.testDate=e.target.value;save()};
+  $('#kid').oninput=e=>{S.kid=e.target.value.trim();save()};$('#tdate').onchange=e=>{S.testDate=e.target.value;save()};$('#prize').oninput=e=>{S.prize=e.target.value.trim().slice(0,60);save()};
   $('#bkfile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(doImport)}}
 function closeSheet(){$('#sheet').hidden=true;if(drill)paint();else render()}
 const backupJson=()=>JSON.stringify({app:'hachtava',v:2,name:S.name,kid:S.kid,words:S.words,stats:S.stats,cert:S.cert,setId:S.setId,testDate:S.testDate,tests:S.tests},null,1);
@@ -949,7 +952,7 @@ const ACT={
     if(A.defer){const o=A;disarm();o.done(null,null,img);return}
     const pad=$('#pad');if(pad){pad.innerHTML=revealHTML(img,A.w);const box=main.querySelector('.wordbox:not(.done)');if(box)box.classList.remove('closed');pad.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}},
   selfOk(){selfCheck(true)}, selfBad(){selfCheck(false)},
-  add:addWords,
+  add:addWords, spellMic,
   reset(){ask('להתחיל רשימה חדשה? כל המילים, ההקלטות וההתקדמות יימחקו.','כן, רשימה חדשה').then(ok=>{if(!ok)return;recClear();S.words=[];S.name='';S.cert=null;S.setId=SET.id;S.tests=[];save();tab='list';render();const t=$('#oneEn');if(t)t.focus();toast('הרשימה נוקתה – מזינים את מילות השבוע ✍️')})},
   testVoice(){say('Hello! Ready for the dictation?',false);setTimeout(()=>{const v=$('#vstat');if(v)v.innerHTML=voiceStatus()},2600)},
   copyJson(){copy(backupJson())},
@@ -1019,16 +1022,62 @@ function dailyTick(){
   if(document.visibilityState==='visible'&&drill&&!(WT&&WT.paused)&&Date.now()-lastAct<45000){
     const t=today();if(S.stats.dayStr!==t){S.stats.dayStr=t;S.stats.daySec=0}
     S.stats.daySec=(+S.stats.daySec||0)+1;if(S.stats.daySec%5===0)saveQ();
-    if(S.stats.daySec>=DAILY_GOAL&&S.stats.starDay!==t){S.stats.starDay=t;S.stats.starDays=(+S.stats.starDays||0)+1;saveQ();sfx('fan');setTimeout(confetti,100);toast('⭐⭐⭐ כל הכבוד! השלמת 10 דקות תרגול היום!')}}
+    if(S.stats.daySec>=DAILY_GOAL&&S.stats.starDay!==t){S.stats.starDay=t;S.stats.starDays=(+S.stats.starDays||0)+1;S.stats.starList=starList().concat(t).slice(-21);saveQ();sfx('fan');setTimeout(confetti,100);const wk=weekStars();toast(S.prize&&wk.n===PRIZE_GOAL?`🎁 ${wk.n} כוכבים השבוע! הרווחת: ${S.prize}`:'⭐⭐⭐ כל הכבוד! השלמת 10 דקות תרגול היום!')}}
   refreshDaily()}
 function dailyCard(){const s=dailySec(),sp=+S.stats.speed||0;
-  return `<section class="card dtcard"><div class="dtm">${dtmText()}</div><div class="dtb"><i id="dtbar" style="width:${Math.min(100,s/DAILY_GOAL*100)}%"></i></div>${S.stats.starDays?`<div class="small center">⭐ ${S.stats.starDays} ימים עם 10 דקות תרגול</div>`:''}${sp?`<div class="small center">⚡ בונוסי מהירות: ${sp}</div>`:''}</section>`}
+  return `<section class="card dtcard"><div class="dtm">${dtmText()}</div><div class="dtb"><i id="dtbar" style="width:${Math.min(100,s/DAILY_GOAL*100)}%"></i></div>${weekHTML()}${S.stats.starDays?`<div class="small center">⭐ ${S.stats.starDays} ימים עם 10 דקות תרגול</div>`:''}${sp?`<div class="small center">⚡ בונוסי מהירות: ${sp}</div>`:''}</section>`}
 function vPath(){vPath0();if(!main.querySelector('.card'))return;main.insertAdjacentHTML('afterbegin',dailyCard());main.insertAdjacentHTML('beforeend','<button class="btn sky wide" data-act="sendMia" style="margin-top:10px">המשך במכשיר אחר / שלח למיה 📲</button>')}
+
+/* ---- weekly stars and prize ---- */
+var PRIZE_GOAL=5,DOW=['א','ב','ג','ד','ה','ו','ש'];
+function starList(){const l=Array.isArray(S.stats.starList)?S.stats.starList.slice():[];if(S.stats.starDay&&!l.includes(S.stats.starDay))l.push(S.stats.starDay);return l}
+function weekStars(){const st=new Set(starList()),d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-d0.getDay());const days=[];
+  for(let i=0;i<7;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);const k=dayStr(d);days.push({k,on:st.has(k),today:k===today()})}
+  return{days,n:days.filter(x=>x.on).length}}
+function weekHTML(){const w=weekStars(),p=S.prize||'';
+  const row=`<div class="wkrow">${w.days.map((d,i)=>`<span class="wkd${d.today?' tdy':''}"><b>${d.on?'⭐':'·'}</b><small>${DOW[i]}</small></span>`).join('')}</div>`;
+  const msg=p?(w.n>=PRIZE_GOAL?`🎁 כל הכבוד! הרווחת את הפרס של השבוע: <b>${esc(p)}</b>`:`🎁 עוד ${PRIZE_GOAL-w.n===1?'יום אחד':(PRIZE_GOAL-w.n)+' ימים'} עם כוכב השבוע, והפרס: <b>${esc(p)}</b>`)
+    :`⭐ ${w.n} מתוך 7 ימים השבוע`;
+  return row+`<div class="small center">${msg}</div>`}
+
+/* ---- spell out loud ---- */
+var SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+var LETTER_NAMES={a:['a','ay','eh','hey'],b:['b','be','bee','bi'],c:['c','see','sea','si','she'],d:['d','dee','de','di'],e:['e','ee'],f:['f','ef','eff'],g:['g','gee','ji','jee'],h:['h','aitch','haitch','age','ech'],i:['i','eye','aye','ai'],j:['j','jay','jae'],k:['k','kay','cay','ka'],l:['l','el','ell','elle'],m:['m','em','am'],n:['n','en','and'],o:['o','oh','owe','ou'],p:['p','pee','pea','pi'],q:['q','cue','queue','kew','kyu'],r:['r','are','ar','our','or'],s:['s','es','ess','is'],t:['t','tee','tea','ti'],u:['u','you','yu','yoo'],v:['v','vee','vi','we'],w:['w','doubleyou','doubleu'],x:['x','ex','eggs','ax'],y:['y','why','wye','wai'],z:['z','zee','zed','zi']};
+var LN={};Object.entries(LETTER_NAMES).forEach(([l,ns])=>ns.forEach(n=>{if(!LN[n])LN[n]=l}));
+function spellLetters(said){const toks=String(said||'').toLowerCase().replace(/[^a-z' ]+/g,' ').trim().split(/\s+/).filter(Boolean);let out='';
+  for(let i=0;i<toks.length;i++){let t=toks[i];if(t==='double'&&(toks[i+1]==='you'||toks[i+1]==='u')){out+='w';i++;continue}
+    if(t==='space'){out+=' ';continue}if(t==="apostrophe"){out+="'";continue}
+    if(LN[t])out+=LN[t];else out+=t.replace(/'/g,'')}
+  return out}
+var spellRec=null;
+function spellMic(btn){if(!A||!SRC){toast('האיות בקול עובד ב-Chrome באנדרואיד 🎤');return}
+  if(spellRec){try{spellRec.stop()}catch(e){}return}
+  const r=new SRC();spellRec=r;r.lang='en-US';r.interimResults=false;r.maxAlternatives=5;
+  if(btn)btn.textContent='👂 מקשיבה... אמרי את האותיות אחת אחרי השנייה';
+  r.onresult=e=>{const alts=[...e.results[0]].map(x=>spellLetters(x.transcript)).filter(Boolean);if(!A||!alts.length)return;
+    const t=norm(A.w.en),best=alts.find(a=>a===t)||alts.find(a=>a.length===t.length)||alts[0];
+    if(S.settings.kb==='custom'){A.v=best.slice(0,30);updAns()}else{const i=$('#ansin');if(i){i.value=best;try{devInput(i)}catch(er){}}}
+    toast(`שמעתי: ${best.split('').join('-')} · אפשר לתקן ואז לבדוק ✓`)};
+  r.onerror=e=>{toast(e&&e.error==='not-allowed'?'צריך לאשר מיקרופון כדי לאיית בקול 🎤':'לא שמעתי טוב, ננסה שוב? 🎤')};
+  r.onend=()=>{spellRec=null;const b=$('[data-act="spellMic"]');if(b)b.textContent='🎤 לאיית בקול'};
+  try{r.start()}catch(e){spellRec=null}}
+
+/* ---- photo of the word list ---- */
+var tessP=null;
+function loadTess(){if(window.Tesseract)return Promise.resolve(window.Tesseract);
+  return tessP=tessP||new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=()=>res(window.Tesseract);sc.onerror=()=>{tessP=null;rej()};document.head.appendChild(sc)})}
+function ocrClean(text){return String(text||'').split(/\n+/).map(l=>l.replace(/^[\s\d.)\-:•*]+/,'').replace(/[|_]+/g,' ').replace(/\s+/g,' ').trim()).filter(l=>/[A-Za-z]{2,}/.test(l)).join('\n')}
+async function ocrPhoto(file){if(!file)return;const st=$('#ocrst');const show=t=>{if(st)st.textContent=t};show('טוען את קורא הטקסט... (בפעם הראשונה זה לוקח קצת זמן) ⏳');
+  try{const T=await loadTess();const r=await T.recognize(file,'eng+heb',{logger:m=>{if(m&&m.status==='recognizing text')show(`קוראת את הדף... ${Math.round((m.progress||0)*100)}%`)}});
+    const t=ocrClean(r&&r.data&&r.data.text);if(!t){show('');toast('לא מצאתי מילים באנגלית בתמונה. ננסה תמונה חדה יותר? 📷');return}
+    const ta=$('#addtxt');if(ta){ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+t;ta.scrollIntoView({block:'center',behavior:'smooth'})}
+    show('✓ המילים בתיבה. כדאי לעבור עליהן ולתקן, ואז ללחוץ על "הוספת כל המילים".')}
+  catch(e){show('');toast('לא הצלחתי לקרוא את התמונה. צריך חיבור לאינטרנט בפעם הראשונה 📶')}}
 /* ---- state transfer ---- */
 const b64u=u=>{let s='';for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unb64u=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
 async function pipeBytes(u8,C,fmt){const st=new Blob([u8]).stream().pipeThrough(new C(fmt));return new Uint8Array(await new Response(st).arrayBuffer())}
-function syncState(){return{app:'hachtava',v:3,t:S.upd||Date.now(),name:S.name,kid:S.kid,setId:S.setId,testDate:S.testDate,tests:S.tests,cert:S.cert,stats:S.stats,combo:S.combo||0,
+function syncState(){return{app:'hachtava',v:3,t:S.upd||Date.now(),name:S.name,kid:S.kid,setId:S.setId,testDate:S.testDate,tests:S.tests,cert:S.cert,stats:S.stats,combo:S.combo||0,prize:S.prize||'',
   words:S.words.map(w=>w.emb?{id:w.id,en:w.en,emb:1,st:w.st,streak:w.streak,wrong:w.wrong,miss:w.miss,days:w.days,lastOk:w.lastOk,fails:w.fails,ladder:w.ladder,errs:w.errs}:w)}}
 async function encState(){const raw=new TextEncoder().encode(JSON.stringify(syncState()));
   if(window.CompressionStream){try{return 'z.'+b64u(await pipeBytes(raw,CompressionStream,'deflate-raw'))}catch(e){}}
@@ -1037,7 +1086,7 @@ async function decState(code){const m=/^([zp])\.([\w\-]+)$/.exec(String(code||''
 function importState(o){if(!o||o.app!=='hachtava'||!Array.isArray(o.words)||!o.words.length)throw 0;
   if(o.words.every(w=>w&&w.emb)&&o.setId===SET.id){S.words=o.words.map(w=>mkW(String(w.en),'',cleanWords([Object.assign({he:'x'},w)])[0]));S.setId='';applySet()}
   else{S.words=cleanWords(o.words);S.setId=String(o.setId||SET.id)}
-  S.name=String(o.name||S.name||'');S.kid=String(o.kid||S.kid||'');S.testDate=String(o.testDate||'');S.tests=Array.isArray(o.tests)?o.tests:[];S.cert=o.cert||null;S.combo=+o.combo||0;
+  S.name=String(o.name||S.name||'');S.kid=String(o.kid||S.kid||'');S.testDate=String(o.testDate||'');S.tests=Array.isArray(o.tests)?o.tests:[];S.cert=o.cert||null;S.combo=+o.combo||0;if(typeof o.prize==='string')S.prize=o.prize.slice(0,60);
   if(o.stats)S.stats=Object.assign(blank().stats,o.stats);
   S.upd=+o.t||Date.now();saveQ()}
 async function sendToMia(){toast('מכין קישור… ⏳');let code;try{code=await encState()}catch(e){toast('לא הצלחתי להכין את הקישור 😕');return}
