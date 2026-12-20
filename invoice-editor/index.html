@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<title>עורך חשבוניות</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🧾</span><b>עורך חשבוניות</b></div>
+  <div class="tools">
+    <button id="btnOpen" class="primary">פתח קובץ</button>
+    <button id="btnUndo" title="בטל (Ctrl+Z)" disabled>↶</button>
+    <button id="btnRedo" title="בצע שוב (Ctrl+Y)" disabled>↷</button>
+    <div class="menu">
+      <button id="btnExport" class="primary" disabled>שמור / ייצא ▾</button>
+      <div class="menu-list" id="exportMenu" hidden>
+        <button data-exp="pdf">PDF – כל העמודים</button>
+        <button data-exp="png">תמונה PNG – העמוד הנוכחי</button>
+        <button data-exp="jpg">תמונה JPG – העמוד הנוכחי</button>
+        <hr>
+        <button data-exp="proj">שמור פרויקט לעריכה בהמשך</button>
+      </div>
+    </div>
+    <button id="btnProj" title="פתח פרויקט שנשמר">פרויקט…</button>
+  </div>
+</header>
+
+<main class="app">
+  <section class="stage-col">
+    <div class="pagebar" id="pagebar" hidden>
+      <button id="pgPrev">›</button><span id="pgInfo">1 / 1</span><button id="pgNext">‹</button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="drop" id="drop">
+        <div class="drop-card">
+          <div class="big">📄</div>
+          <h2>גרור לכאן חשבונית או קבלה</h2>
+          <p>תמונה (JPG, PNG, WEBP, HEIC) או קובץ PDF</p>
+          <button class="primary lg" id="btnOpen2">בחר קובץ / צלם</button>
+          <p class="hint">הקובץ נשאר במכשיר שלך ואינו נשלח לשום שרת.</p>
+        </div>
+      </div>
+      <div class="wrap" id="wrap" hidden>
+        <canvas id="cv"></canvas>
+        <canvas id="ui"></canvas>
+        <div class="handle" id="handle" hidden title="גרור להזזה">✥</div>
+        <input id="editInput" hidden autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+    <div class="zoombar" id="zoombar" hidden>
+      <button id="zOut">−</button><span id="zVal">100%</span><button id="zIn">+</button><button id="zFit">התאם</button>
+      <label class="chk"><input type="checkbox" id="chkBoxes" checked> הצג מסגרות</label>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel">
+    <div class="panel-grip" id="grip"></div>
+    <div class="panel-body">
+      <section id="secItem">
+        <h3>הפריט הנבחר</h3>
+        <p class="muted" id="noSel">לחץ על טקסט במסמך כדי לערוך אותו. לחיצה כפולה פותחת עריכה ישירות.</p>
+        <div id="itemCtl" hidden>
+          <label class="f">טקסט
+            <textarea id="fText" rows="2"></textarea>
+          </label>
+          <div class="row2">
+            <label class="f grow">גופן
+              <select id="fFont"></select>
+            </label>
+            <label class="f sz">גודל
+              <input type="number" id="fSize" step="0.5" min="2" max="200">
+            </label>
+          </div>
+          <div class="row2">
+            <label class="f grow">עובי הדפס<input type="range" id="fStroke" min="0" max="100" step="2"></label>
+            <label class="f grow">רוחב אותיות<input type="range" id="fHs" min="60" max="170" step="2"></label>
+          </div>
+          <div class="row2 btns">
+            <button id="fBold" class="tg"><b>B</b></button>
+            <button id="fItalic" class="tg"><i>I</i></button>
+            <input type="color" id="fColor" title="צבע">
+            <span class="sep"></span>
+            <button id="aLeft" class="tg" title="עוגן שמאל">⇤</button>
+            <button id="aCenter" class="tg" title="עוגן מרכז">↔</button>
+            <button id="aRight" class="tg" title="עוגן ימין">⇥</button>
+            <button id="fRtl" class="tg" title="כיוון כתיבה">עב/EN</button>
+          </div>
+          <div class="row2 btns">
+            <button id="nUp">▲</button><button id="nDown">▼</button><button id="nLeft">◄</button><button id="nRight">►</button>
+            <span class="muted sm">הזזה</span>
+          </div>
+          <div class="row2 btns">
+            <button id="bCopyStyle">העתק עיצוב</button>
+            <button id="bPasteStyle">הדבק עיצוב</button>
+          </div>
+          <div class="row2 btns">
+            <button id="bDup">שכפל פריט</button>
+            <button id="bDel" class="danger">מחק פריט</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="secRows">
+        <h3>שורות בטבלה</h3>
+        <p class="muted sm">בחר טקסט בתוך שורה ואז:</p>
+        <div class="grid2">
+          <button id="rAddBelow">➕ הוסף שורה ריקה מתחת</button>
+          <button id="rAddAbove">➕ הוסף שורה ריקה מעל</button>
+          <button id="rDupBelow">⧉ שכפל שורה</button>
+          <button id="rDel" class="danger">🗑 מחק שורה</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>הוספה</h3>
+        <button id="bAddText" class="wide">＋ הוסף טקסט חדש (לחץ על מקום במסמך)</button>
+      </section>
+
+      <section>
+        <h3>חיפוש והחלפה בכל המסמך</h3>
+        <div class="row2"><input id="rFind" placeholder="חפש"><input id="rRepl" placeholder="החלף ב…"></div>
+        <button id="bReplace" class="wide">החלף הכול</button>
+      </section>
+
+      <section>
+        <h3>זיהוי טקסט</h3>
+        <button id="bOcr" class="wide">זהה טקסט מחדש בעמוד (OCR)</button>
+        <p class="muted sm">מוחק את העריכות בעמוד הנוכחי ומזהה אותו מחדש. שימושי כשהזיהוי החמיץ טקסט.</p>
+      </section>
+    </div>
+  </aside>
+</main>
+
+<div class="busy" id="busy" hidden><div class="spin"></div><div id="busyTxt">טוען…</div><div class="bar"><i id="busyBar"></i></div></div>
+<div class="toast" id="toast" hidden></div>
+<input type="file" id="fileInput" accept="image/*,.heic,.heif,application/pdf,.pdf" hidden>
+<input type="file" id="projInput" accept=".json,.invoice.json,application/json" hidden>
+
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/tess/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
