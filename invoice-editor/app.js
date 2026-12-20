@@ -267,9 +267,18 @@ function hit(pt) {
   for (const it of p.items) { if (it.deleted) continue; const bw = Math.max(it.w, 8); if (pt.x >= it.x - tol && pt.x <= it.x + bw + tol && pt.y >= it.y - tol && pt.y <= it.y + it.h + tol) { const a = bw * it.h; if (a < ba) { ba = a; best = it; } } }
   return best;
 }
-let drag = null;
+let drag = null, reg = null;
+function regionMode(on) { S.region = on; $('#bRegion').classList.toggle('on', on); $('#ui').style.touchAction = on ? 'none' : ''; $('#wrap').classList.toggle('adding', on); if (on) toast('גרור מלבן סביב הטקסט שלא זוהה (מילה אחת או יותר), ואז הקלד את הטקסט'); }
+function makeRegionItem(r) {
+  const p = getPage(); if (r.w < 6 || r.h < 6) return; checkpoint();
+  const a = analyze(p.bg, r.x, r.y, r.w, r.h, 1), box = a && a.box && a.box.w > 3 ? a.box : r;
+  const it = itemFromInk(p, { text: '', bx: box.x, by: box.y, bw: box.w, bh: box.h, baseY: box.y + box.h * .85, family: 'Arimo' });
+  it.rtl = true; it.align = 'right'; it.w = box.w; it.x = box.x; it.y = box.y; it.hs = 1; p.items.push(it); regionMode(false); selectItem(it); startInline(it);
+}
+$('#bRegion').onclick = () => regionMode(!S.region);
 $('#ui').addEventListener('pointerdown', e => {
   const p = getPage(); if (!p) return; const pt = toPage(e);
+  if (S.region) { reg = { x0: pt.x, y0: pt.y, x: pt.x, y: pt.y, w: 0, h: 0 }; $('#ui').setPointerCapture(e.pointerId); return; }
   if (S.adding) { addTextAt(pt.x, pt.y); return; }
   const it = hit(pt);
   if (S.painter && it) { applyStyle(it, S.painter); S.painter = null; selectItem(it); return; }
@@ -278,12 +287,13 @@ $('#ui').addEventListener('pointerdown', e => {
   if (it && it.id === was && e.pointerType === 'touch') startInline(it);
 });
 $('#ui').addEventListener('pointermove', e => {
+  if (reg) { const pt = toPage(e); reg.x = Math.min(reg.x0, pt.x); reg.y = Math.min(reg.y0, pt.y); reg.w = Math.abs(pt.x - reg.x0); reg.h = Math.abs(pt.y - reg.y0); renderNow(); const u = $('#ui').getContext('2d'); u.strokeStyle = '#e11d48'; u.lineWidth = 3 / S.zoom * 1.5; u.setLineDash([8, 6]); u.strokeRect(reg.x, reg.y, reg.w, reg.h); u.setLineDash([]); return; }
   if (!drag) return; const pt = toPage(e), dx = pt.x - drag.sx, dy = pt.y - drag.sy;
   if (!drag.moved && Math.hypot(dx, dy) * S.zoom < 4) return;
   if (!drag.moved) { checkpoint(); drag.moved = true; }
   drag.it.x = drag.ix + dx; drag.it.y = drag.iy + dy; drag.it.dirty = true; render();
 });
-$('#ui').addEventListener('pointerup', () => { drag = null; });
+$('#ui').addEventListener('pointerup', () => { drag = null; if (reg) { const r = reg; reg = null; makeRegionItem(r); } });
 $('#ui').addEventListener('dblclick', e => { const it = hit(toPage(e)); if (it) startInline(it); });
 // ידית הזזה (מגע)
 (() => {
@@ -460,22 +470,16 @@ function prepForOcr(bg) {
 async function ocrPage(pg) {
   const wk = await getWorker(); busy('מזהה טקסט…', .2); await tick();
   const prep = pg.src === 'image' ? prepForOcr(pg.bg) : pg.bg;
+  try { await wk.setParameters({ tessedit_pageseg_mode: '11', preserve_interword_spaces: '1' }); } catch (e) { }
   const { data } = await wk.recognize(prep, {}, { blocks: true });
   let lines = data.lines; if (!lines && data.blocks) { lines = []; for (const b of data.blocks) for (const p of b.paragraphs) for (const l of p.lines) lines.push(l); }
   pg.items = []; await ensureFont('Arimo');
   const made = [];
   for (const ln of (lines || [])) {
-    const ws = (ln.words || []).filter(w => w.text.trim() && (w.confidence >= 45 || (w.confidence >= 25 && w.text.trim().length >= 3))).sort((a, b) => a.bbox.x0 - b.bbox.x0); if (!ws.length) continue;
-    const hs = ws.map(w => w.bbox.y1 - w.bbox.y0).sort((a, b) => a - b), lh = hs[hs.length >> 1] || 20;
-    const segs = []; let cur = [ws[0]];
-    for (let i = 1; i < ws.length; i++) { if (ws[i].bbox.x0 - ws[i - 1].bbox.x1 > lh * .9) { segs.push(cur); cur = []; } cur.push(ws[i]); }
-    segs.push(cur);
-    for (const sg of segs) {
-      const x0 = Math.min(...sg.map(w => w.bbox.x0)), x1 = Math.max(...sg.map(w => w.bbox.x1)), y0 = Math.min(...sg.map(w => w.bbox.y0)), y1 = Math.max(...sg.map(w => w.bbox.y1));
-      const heb = sg.some(w => HEB.test(w.text)); HEB.lastIndex = 0;
-      let ord = heb ? [...sg].reverse() : sg;
-      if (heb) { const out = []; let run = []; for (const w of ord) { if (/[\u0590-\u05FF]/.test(w.text)) { if (run.length) out.push(...run.reverse()); run = []; out.push(w); } else run.push(w); } if (run.length) out.push(...run.reverse()); ord = out; }
-      const text = ord.map(w => w.text).join(' ').trim(); if (!text) continue;
+    // כל מילה היא פריט נפרד וניתן לעריכה. מסננים רק רעש ברור.
+    const ws = (ln.words || []).filter(w => w.text.replace(/[\s\u200e\u200f]/g, '') && w.confidence >= 8 && (w.bbox.x1 - w.bbox.x0) > 4 && (w.bbox.y1 - w.bbox.y0) > 6);
+    for (const w of ws) {
+      const text = w.text.replace(/[\u200e\u200f]/g, '').trim(), x0 = w.bbox.x0, x1 = w.bbox.x1, y0 = w.bbox.y0, y1 = w.bbox.y1;
       let baseY = null; const bl = ln.baseline; if (bl && bl.has_baseline && bl.x1 !== bl.x0) { const cx = (x0 + x1) / 2; baseY = bl.y0 + (bl.y1 - bl.y0) * (cx - bl.x0) / (bl.x1 - bl.x0); }
       if (baseY == null || baseY < y0 || baseY > y1 + 4) baseY = y1 - (y1 - y0) * .2;
       made.push(itemFromInk(pg, { text, bx: x0, by: y0, bw: x1 - x0, bh: y1 - y0, baseY, family: 'Arimo' }));
