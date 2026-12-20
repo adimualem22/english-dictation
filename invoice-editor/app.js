@@ -436,7 +436,7 @@ let ocrWorker = null;
 async function getWorker() {
   if (ocrWorker) return ocrWorker;
   ocrWorker = await Tesseract.createWorker(['heb', 'eng'], 1, {
-    workerPath: 'vendor/tess/worker.min.js', corePath: 'vendor/tess/core', langPath: 'vendor/tess/lang', gzip: true, workerBlobURL: false,
+    workerPath: 'vendor/tess/worker-wrap.js', corePath: 'vendor/tess/core', langPath: 'vendor/tess/lang', gzip: true, workerBlobURL: false,
     logger: m => { if (m.status === 'recognizing text') busy(null, .2 + .75 * m.progress); }
   });
   return ocrWorker;
@@ -573,7 +573,14 @@ function deskew(c) {
 }
 
 /* ---------- ייצוא ושמירה ---------- */
-function dl(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+async function dl(blob, name) {
+  // בעמוד מפורסם ב-Claude: מנגנון ההורדות של הפלטפורמה. בדפדפן רגיל: הורדה רגילה.
+  try {
+    const d = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+    if (d) { await d.save({ filename: name, data: blob }); toast('הקובץ נשמר'); return; }
+  } catch (e) { if (e && e.code === 'declined') return; toast('השמירה נכשלה: ' + (e && (e.message || e.code) || ''), 5000); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
 const toBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
 async function renderFinal(p) { await Promise.all([...new Set(p.items.map(i => i.family))].map(ensureFont)); const c = mk(p.w, p.h); compose(p, c.getContext('2d')); return c; }
 async function exportAs(kind) {
@@ -618,5 +625,4 @@ const dz = $('#stage');
 dz.addEventListener('dragover', e => { e.preventDefault(); $('#drop').classList.add('over'); });
 dz.addEventListener('dragleave', () => $('#drop').classList.remove('over'));
 dz.addEventListener('drop', e => { e.preventDefault(); $('#drop').classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) openFile(f); });
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
 window.__S = S; // לבדיקות
