@@ -301,7 +301,7 @@ body.kbon .toast{bottom:calc(268px + env(safe-area-inset-bottom))}
 .mc.ok{background:light-dark(#dcf7ea,#173a2c);color:light-dark(#0e6b47,#8ff0c4);box-shadow:inset 0 0 0 3px var(--green)}
 .mc .en{font-size:19px}.mc .he{font-size:16px}
 .mstat{display:flex;justify-content:center;gap:14px;font-weight:800;color:var(--mute);font-size:14px}
-.audio+.btn.sent2{margin:0 0 6px}
+.audio+.btn.sent2{margin:6px 0 6px}
 .qk{display:flex;align-items:center;gap:12px;text-align:start}.qk .emo{margin:0;font-size:40px}
 </style>
 </head>
@@ -1198,7 +1198,7 @@ function mergeBadges(a){const cur=cleanBadges(S.badges),have=new Set(cur.map(b=>
 function badgeScan(){if(!Array.isArray(S.badges))S.badges=[];const have=new Set(S.badges.map(b=>b.id));
   BADGES.forEach(b=>{if(have.has(b[0]))return;let ok=false;try{ok=!!b[4]()}catch(e){}if(ok){S.badges.push({id:b[0],d:dayStr(new Date())});BNEW.push(b[0])}});return BNEW.length}
 function badgeToast(){if(!BNEW.length)return;const n=BNEW.length,b=BADGES.find(x=>x[0]===BNEW[n-1]);BNEW=[];
-  setTimeout(()=>{toast(n===1&&b?`🏅 מדבקה חדשה באלבום: ${b[1]} ${b[2]}!`:`🏅 ${n} מדבקות חדשות באלבום!`,drill?null:['לאלבום','openStick']);if(!drill)sfx('ok')},900)}
+  setTimeout(()=>{toast(n===1&&b?`🏅 מדבקה חדשה באלבום: ${b[1]} ${b[2]}!`:`🏅 ${n} מדבקות חדשות באלבום!`,drill||tab==='stick'?null:['לאלבום','openStick']);if(!drill)sfx('ok')},900)}
 function vStick(){const got=new Map(cleanBadges(S.badges).map(b=>[b.id,b.d])),n=got.size,st=streakNow();
   main.innerHTML=`<section class="hero"><div class="flame"><b>🔥</b><div><div class="fn">${st} ${st===1?'יום':'ימים'} ברצף</div><p>${st?'כל יום של תרגול שומר על האש דולקת!':'מתרגלות היום, והרצף מתחיל מחדש 💪'}</p></div></div><div class="chips"><span class="chip">🏅 ${n} מתוך ${BADGES.length} מדבקות</span><span class="chip">⭐ ${S.stats.correct} תשובות נכונות</span></div></section>
   <section class="card"><h2>אלבום המדבקות שלי</h2><p class="small" style="margin:0">כל מדבקה נשארת באלבום לתמיד. מתחת למדבקות האפורות כתוב איך משיגים אותן.</p></section>
