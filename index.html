@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>הכתבה בכיף</title>
-<meta name="theme-color" content="#ffc23d">
+<meta name="theme-color" content="#7b5cff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="הכתבה בכיף">
 <meta name="application-name" content="הכתבה בכיף">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffc23d'/%3E%3Ctext x='30' y='43' font-size='30' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23ff6b4a'%3EAb%3C/text%3E%3Cpath d='M42 54l12-12 5 5-12 12-6 1z' fill='%232f9bff'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffc23d'/%3E%3Ctext x='30' y='43' font-size='30' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23ff6b4a'%3EAb%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 /* VOICE: warm, cheeky big-sister encouragement for a 9-year-old
    IDEA: a school notebook — lined paper, a theatre curtain to hide the word, a teacher's red stamp
@@ -19,29 +21,30 @@
    COLOUR and TYPE: sunny pencil-yellow bar, coral actions, sky audio, green only for "mastered"; rounded system fonts, clear word font
    LAYOUT: sticky progress bar, one calm column of cards, bottom nav that becomes a keyboard during drills */
 :root{color-scheme:light dark;
---bg:light-dark(#fff6e6,#1b1830);--paper:light-dark(#ffffff,#27233f);--ink:light-dark(#2a2340,#f4efff);--mute:light-dark(#6f6585,#bdb4d6);--line:light-dark(#efe2c9,#3d3762);--soft:light-dark(#fff1cf,#332d52);--kbbg:light-dark(#ece5f7,#211d38);
---coral:#ff6b4a;--coralD:#d64a2b;--sun:#ffc23d;--sunD:#d99a12;--sky:#2f8fff;--skyD:#1b6acc;--green:#1fae5b;--greenD:#168245;--grape:#8a5cf6;--grapeD:#6a3fd6;--red:#e5383b;
+--bg:light-dark(#f7f3ff,#16132a);--paper:light-dark(#ffffff,#231e3d);--ink:light-dark(#2b2150,#f3efff);--mute:light-dark(#6c6390,#b9b0d8);--line:light-dark(#e8e0fb,#393264);--soft:light-dark(#f1eaff,#2f2858);--kbbg:light-dark(#ebe4fb,#1c1833);--dotc:light-dark(#e4dafd,#251f45);
+--coral:#ff5c8a;--coralD:#d63a6a;--sun:#ffc93c;--sunD:#dea200;--sky:#4a7dff;--skyD:#2f5fd6;--green:#14b87a;--greenD:#0e8a5b;--grape:#7b5cff;--grapeD:#5a3de0;--red:#e5383b;
+--brand:linear-gradient(135deg,#7b5cff 0%,#b45cff 55%,#ff5c8a 100%);
 --f:"Rubik","Varela Round","Heebo","Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
---fw:"Andika","Verdana","Trebuchet MS",system-ui,sans-serif;--r:22px;--shadow:0 3px 0 var(--line)}
-@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff6e6;--paper:#fff;--ink:#2a2340;--mute:#6f6585;--line:#efe2c9;--soft:#fff1cf;--kbbg:#ece5f7}}
+--fw:"Andika","Verdana","Trebuchet MS",system-ui,sans-serif;--r:24px;--shadow:0 2px 0 var(--line),0 8px 22px rgba(90,61,224,.07)}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#f7f3ff;--paper:#fff;--ink:#2b2150;--mute:#6c6390;--line:#e8e0fb;--soft:#f1eaff;--kbbg:#ebe4fb;--dotc:#e4dafd}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f);overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg) radial-gradient(var(--dotc) 1.2px,transparent 1.6px) 0 0/22px 22px;color:var(--ink);font:17px/1.5 var(--f);overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 body.drill{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 body.kbon{padding-bottom:calc(262px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.top{position:sticky;top:0;z-index:20;background:var(--sun);color:#2a2340;padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));box-shadow:0 3px 0 var(--sunD)}
+.top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));box-shadow:0 4px 18px rgba(123,92,255,.28);border-radius:0 0 22px 22px}
 .topin{max-width:720px;margin:auto;display:flex;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:17px;white-space:nowrap}
 .brand svg{width:32px;height:32px;flex:none}
 .prog{flex:1;display:flex;align-items:center;gap:8px}
-.bar{flex:1;height:14px;background:#ffffff88;border-radius:99px;overflow:hidden;box-shadow:inset 0 1px 2px #0002}
-.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .6s}
+.bar{flex:1;height:14px;background:#ffffff40;border-radius:99px;overflow:hidden;box-shadow:inset 0 1px 2px #0002}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe282,var(--sun));border-radius:99px;transition:width .6s}
 #ptxt{font-weight:800;font-size:14px;white-space:nowrap}
-.ico{width:42px;height:42px;border:0;border-radius:12px;background:#ffffff80;font-size:19px;display:grid;place-items:center;flex:none;padding:0}
+.ico{width:42px;height:42px;border:0;border-radius:14px;background:#ffffff2e;color:#fff;font-size:19px;display:grid;place-items:center;flex:none;padding:0}
 @media(max-width:430px){.brand b{display:none}}
 main{max-width:720px;margin:auto;padding:14px max(12px,env(safe-area-inset-left)) 0 max(12px,env(safe-area-inset-right))}
 .card{background:var(--paper);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
@@ -64,7 +67,8 @@ p{margin:0 0 10px}
 .emo{font-size:54px;line-height:1.1;text-align:center;margin-bottom:6px}
 .en{font-family:var(--fw);font-weight:700;unicode-bidi:isolate}
 /* home */
-.hero{background:var(--coral);color:#fff;border-radius:var(--r);padding:20px 18px;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:0 5px 0 var(--coralD)}
+.hero{background:var(--brand);color:#fff;border-radius:var(--r);padding:20px 18px;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(123,92,255,.3)}
+.hero::before{content:"✦";position:absolute;inset-inline-end:22px;bottom:12px;font-size:28px;opacity:.55}
 .hero::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:#ffffff1f;inset-inline-end:-50px;top:-60px}
 .hero p{margin:0;opacity:.95}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;position:relative;z-index:1}
@@ -86,10 +90,10 @@ p{margin:0 0 10px}
 .off{opacity:.72}
 .welcome{background:var(--sun);color:#2a2340;border-radius:18px;padding:16px;font-weight:800;font-size:19px;text-align:center;margin-bottom:14px;box-shadow:0 4px 0 var(--sunD)}
 /* nav */
-.nav{position:fixed;inset:auto 0 0 0;z-index:25;background:var(--paper);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px;font-weight:700;color:var(--mute);padding:6px 2px;border-radius:14px;min-height:56px}
+.nav{position:fixed;inset:auto 0 0 0;z-index:25;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(90,61,224,.08);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;line-height:1.25;text-align:center;font-weight:700;color:var(--mute);padding:6px 2px;border-radius:14px;min-height:56px}
 .nav button span{font-size:22px;line-height:1.1}
-.nav button.on{color:var(--coralD);background:var(--soft)}
+.nav button.on{color:var(--grapeD);background:var(--soft)}
 /* drill */
 .dhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .back{border:0;background:var(--paper);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:800;font-size:15px;box-shadow:var(--shadow)}
@@ -236,7 +240,7 @@ body.kbon .toast{bottom:calc(268px + env(safe-area-inset-bottom))}
 .dot.d2{border-color:var(--green);background:var(--green)}
 .gm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:6px}
 .gb{border:0;border-radius:18px;background:var(--paper);box-shadow:var(--shadow);padding:14px 8px;text-align:center;font-weight:800;min-height:104px;color:var(--ink);font-size:16px}
-.gb span{display:block;font-size:30px;line-height:1.2}.gb small{display:block;font-weight:600;color:var(--mute);font-size:12px;margin-top:2px}
+.gb span{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 4px;border-radius:16px;background:var(--soft);font-size:28px;line-height:1}.gb small{display:block;font-weight:600;color:var(--mute);font-size:12px;margin-top:2px}
 .t.put{background:var(--soft)}
 .slots .t{min-width:38px;height:52px;font-size:28px}
 .plrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
@@ -281,12 +285,30 @@ body.kbon .toast{bottom:calc(268px + env(safe-area-inset-bottom))}
 .dtb{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}.dtb i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--coral));transition:width .5s}
 .voice.err{color:#b3261e}.voice.ok{color:#0f6d36}
 .dhead .dtm{flex-basis:100%;text-align:center}
+/* v9: stickers, memory, listen & pick, new look */
+.stk{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;border:0;border-radius:14px;background:var(--soft);min-height:46px;font-weight:800;font-size:15px;color:var(--grapeD)}
+.flame{display:flex;align-items:center;gap:14px}.flame b{font-size:46px;line-height:1}.flame .fn{font-size:30px;font-weight:900;line-height:1.1}
+.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sticker{background:var(--paper);border-radius:20px;padding:12px 6px;text-align:center;box-shadow:var(--shadow);min-height:132px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sticker i{font-style:normal;font-size:38px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--soft);box-shadow:inset 0 0 0 3px #fff,0 0 0 3px var(--line)}
+.sticker.on i{background:linear-gradient(135deg,#ffe9a8,#ffc0d4);box-shadow:inset 0 0 0 3px #fff,0 0 0 3px var(--sun);animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.sticker b{font-size:13px;line-height:1.25}.sticker small{font-size:11px;color:var(--mute);line-height:1.25}
+.sticker.off i{filter:grayscale(1);opacity:.35}.sticker.off b{color:var(--mute)}
+@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.mc{border:0;border-radius:16px;min-height:76px;padding:6px;background:var(--brand);color:#fff;font-weight:800;font-size:26px;box-shadow:0 4px 0 var(--grapeD)}
+.mc.up{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 3px var(--grape)}
+.mc.ok{background:light-dark(#dcf7ea,#173a2c);color:light-dark(#0e6b47,#8ff0c4);box-shadow:inset 0 0 0 3px var(--green)}
+.mc .en{font-size:19px}.mc .he{font-size:16px}
+.mstat{display:flex;justify-content:center;gap:14px;font-weight:800;color:var(--mute);font-size:14px}
+.audio+.btn.sent2{margin:0 0 6px}
+.qk{display:flex;align-items:center;gap:12px;text-align:start}.qk .emo{margin:0;font-size:40px}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="topin">
-    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="#fff"/><text x="19" y="27" text-anchor="middle" font-size="17" font-weight="900" font-family="Arial" fill="#ff6b4a">Ab</text><path d="M26 34l8-8 3.5 3.5-8 8-4.5 1z" fill="#2f8fff"/></svg><b>הכתבה בכיף</b></div>
+    <div class="brand"><img src="icon.svg" width="34" height="34" alt="" style="border-radius:10px;box-shadow:0 0 0 2px #ffffff55;flex:none"><b>הכתבה בכיף</b></div>
     <div class="prog" aria-label="מילים שכבר יודעת"><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div>
     <button class="ico" id="muteBtn" data-act="mute" aria-label="צלילים">🔔</button>
     <button class="ico" data-act="settings" aria-label="הגדרות הורים">⚙️</button>
@@ -298,6 +320,7 @@ body.kbon .toast{bottom:calc(268px + env(safe-area-inset-bottom))}
   <button data-tab="teacher"><span>🧑‍🏫</span>את המורה</button>
   <button data-tab="test"><span>🏁</span>מבחן</button>
   <button data-tab="list"><span>📝</span>המילים שלי</button>
+  <button data-tab="stick"><span>🏅</span>מדבקות</button>
 </nav>
 <div class="kb" id="kb" dir="ltr" hidden></div>
 <div class="sheet" id="sheet" hidden><div class="sheetin" id="sheetin"></div></div>
@@ -337,9 +360,9 @@ const SET={id:'w1-2026-11-29-v2',name:'הכתבה – השבוע',words:[
 let S,tab='path',drill=null,cur=null,A=null,H=null,uid=0;
 let pen=PENS[0],erasing=false,cTTS=null,cDL=null;
 const nid=()=>Date.now().toString(36)+(uid++).toString(36);
-const blank=()=>({name:'',kid:'',words:[],combo:0,setId:'',testDate:'',tests:[],cert:null,settings:{mute:false,kb:matchMedia('(pointer:coarse)').matches?'custom':'device',parent:false,auto:true,mode:'type',voice:'auto',timed:false,wt:30,wp:0},stats:{days:0,last:'',correct:0,tests:0,teach:'',dayStr:'',daySec:0,starDay:'',starDays:0,speed:0}});
-function load(){S=blank();try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);Object.assign(S,o);S.settings=Object.assign(blank().settings,o.settings||{});S.stats=Object.assign(blank().stats,o.stats||{});S.words=cleanWords(o.words)}}catch(e){S=blank()}}
-function save(){try{if(!QUIET)S.upd=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!QUIET)cloudSched()}
+const blank=()=>({name:'',kid:'',words:[],badges:[],combo:0,setId:'',testDate:'',tests:[],cert:null,settings:{mute:false,kb:matchMedia('(pointer:coarse)').matches?'custom':'device',parent:false,auto:true,mode:'type',voice:'auto',timed:false,wt:30,wp:0},stats:{days:0,last:'',correct:0,tests:0,teach:'',dayStr:'',daySec:0,starDay:'',starDays:0,speed:0,games:0,ear:0,mem:0,quick:0}});
+function load(){S=blank();try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);Object.assign(S,o);S.settings=Object.assign(blank().settings,o.settings||{});S.stats=Object.assign(blank().stats,o.stats||{});S.words=cleanWords(o.words);S.badges=cleanBadges(o.badges)}}catch(e){S=blank()}}
+function save(){try{badgeScan()}catch(e){}try{if(!QUIET)S.upd=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!QUIET)cloudSched()}
 function cleanWords(arr){return (Array.isArray(arr)?arr:[]).map(x=>({id:String(x.id||nid()),en:String(x.en||'').slice(0,40),he:String(x.he||'').slice(0,60),st:['new','train','done'].includes(x.st)?x.st:'new',streak:+x.streak||0,wrong:String(x.wrong||'').slice(0,40),miss:+x.miss||0,days:Array.isArray(x.days)?x.days.map(String).slice(-8):[],lastOk:String(x.lastOk||''),trick:String(x.trick||'').slice(0,300),syl:String(x.syl||'').slice(0,60),sent:String(x.sent||'').slice(0,160),sentHe:String(x.sentHe||'').slice(0,200),emb:x.emb?1:0,fails:+x.fails||0,ladder:!!x.ladder,errs:Array.isArray(x.errs)?x.errs.map(String).filter(e=>/^[a-z' ]{1,30}$/.test(e)).slice(-5):[],ch:Array.isArray(x.ch)?x.ch.filter(c=>Array.isArray(c)&&c[0]).slice(0,8).map(c=>[String(c[0]).slice(0,12),String(c[1]||'').slice(0,240)]):[]})).filter(w=>/[a-z]/i.test(w.en))}
 function parse(text,skip){
   const out=[],seen=new Set(skip||[]);
@@ -457,7 +480,8 @@ function speakWord(w,slow){if(!w)return;if(recUrl[w.id])return playRec(w.id,slow
 function noVoice(){if(warned)return;warned=true;toast('לא שומעים? בדקי שעוצמת המדיה בטלפון פתוחה 🔊')}
 const hasAudio=w=>!!(w&&(recUrl[w.id]||clipOf(w.en,'n')))||!msFailed||ttsOk!==false||!!cTTS;
 function autoSay(w){msPrep(w);if(S.settings.auto&&hasAudio(w))speakWord(w,false)}
-function audioHTML(w){msPrep(w);return `<div class="audio${comboOn()?' c1':''}">${hasAudio(w)?`<button class="btn sky" data-say="n">השמע מילה 🔊</button>${comboOn()?'':'<button class="btn sun" data-say="s">השמע לאט 🐢</button>'}`:''}</div><button class="autot" data-act="autoTgl">השמעה אוטומטית: ${S.settings.auto?'פועלת ✓':'כבויה'}</button>${hasAudio(w)?'':'<p class="small center">אין קול? בדקי שעוצמת המדיה בטלפון פתוחה 🔊</p>'}`}
+const sentOn=w=>!!(w&&w.sent&&w.sent.includes('___')&&drill&&['tri','test','det'].includes(drill.kind));
+function audioHTML(w){msPrep(w);return `<div class="audio${comboOn()?' c1':''}">${hasAudio(w)?`<button class="btn sky" data-say="n">השמע מילה 🔊</button>${comboOn()?'':'<button class="btn sun" data-say="s">השמע לאט 🐢</button>'}`:''}</div>${sentOn(w)?'<button class="btn ghost wide sent2" data-act="sentSay">💬 השמע במשפט, כמו בכיתה</button>':''}<button class="autot" data-act="autoTgl">השמעה אוטומטית: ${S.settings.auto?'פועלת ✓':'כבויה'}</button>${hasAudio(w)?'':'<p class="small center">אין קול? בדקי שעוצמת המדיה בטלפון פתוחה 🔊</p>'}`}
 const hintHTML=w=>w.he?`<div class="hint">רמז: <b>${esc(w.he)}</b></div>`:'';
 
 /* ---------- answering: typing + handwriting ---------- */
@@ -642,8 +666,8 @@ function mistake(word){const w=word.toLowerCase();const o=RULES.map(f=>f(w)).fil
 function updTop(){const c=counts();$('#pbar').style.width=(c.all?c.d/c.all*100:0)+'%';$('#ptxt').innerHTML=`✅ ${c.d}/${c.all} · <bdi>⏱️${mmss(dailySec())}</bdi>`;$('#muteBtn').textContent=S.settings.mute?'🔕':'🔔'}
 function render(){updTop();document.body.classList.toggle('drill',!!drill);$('#nav').hidden=!!drill;
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
-  if(drill)return drill.paint();disarm();({path:vPath,teacher:vTeacher,test:vTest,list:vList})[tab]();window.scrollTo(0,0)}
-function paint(){updTop();drill.paint()}
+  if(drill)return drill.paint();disarm();({path:vPath,teacher:vTeacher,test:vTest,list:vList,stick:vStick})[tab||'path']();badgeToast();window.scrollTo(0,0)}
+function paint(){updTop();drill.paint();if(!A&&!SL)badgeToast()}
 function go(d){drill=d;render();window.scrollTo(0,0)}
 function exitDrill(){try{speechSynthesis.cancel()}catch(e){}if(audioEl)audioEl.pause();drill=null;render()}
 const head=(t,sub)=>`<div class="dhead"><button class="back" data-act="exit">→ חזרה למסך הראשי</button><div class="dt"><b>${t}</b>${sub?`<span>${sub}</span>`:''}${comboOn()?'<span class="combo">🔥 מצב אלופה</span>':''}<span class="dtm">${dtmText()}</span></div></div>`;
@@ -659,13 +683,13 @@ function vPath0(){const c=counts();if(!c.all){main.innerHTML=emptyCard();return}
     {n:3,t:'הפוך תפקידים – את המורה!',d:'דני המבולבל טועה – את מתקנת ונותנת חותמת.',s:'משחק לחיזוק',a:'start3',b:'לשחק'},
     {n:4,t:'מבחן מוכנות מסכם',d:'כמו בכיתה, בלי רמזים. בסוף – תעודה!',s:`${c.d} מתוך ${c.all} מילים בקופה`,a:'start4',b:'למבחן'}];
   const chip=dl===null||dl<0?'':`<span class="chip">${dl===0?'היום ההכתבה! 🍀':`📅 עוד ${dl} ${dl===1?'יום':'ימים'} להכתבה`}</span>`;
-  main.innerHTML=`<section class="hero"><h1>היי ${esc(S.kid||'אלופה')}! 👋</h1><p>רשימת השבוע: <b>${esc(S.name||'המילים שלי')}</b> · ${c.all} מילים</p><div class="chips"><span class="chip">🔥 ${S.stats.days} ${S.stats.days===1?'יום':'ימים'} ברצף</span><span class="chip">⭐ ${S.stats.correct} תשובות נכונות</span>${chip}</div></section>
+  main.innerHTML=`<section class="hero"><h1>היי ${esc(S.kid||'אלופה')}! 👋</h1><p>רשימת השבוע: <b>${esc(S.name||'המילים שלי')}</b> · ${c.all} מילים</p><div class="chips"><span class="chip">🔥 ${streakNow()} ${streakNow()===1?'יום':'ימים'} ברצף</span><span class="chip">⭐ ${S.stats.correct} תשובות נכונות</span>${chip}</div></section>
   ${readyHTML(R)}
   ${due?`<section class="card"><h3>🔁 חזרה יומית</h3><p>${due===1?'מילה אחת שלמדת':`${due} מילים שלמדת`} בימים קודמים. בודקות שהן עדיין בראש!</p><button class="btn sun wide" data-act="review">מתחילות חזרה</button></section>`:''}
   <section class="buckets"><div class="bk"><b>${c.n}</b><span>חדשות לבדיקה</span></div><div class="bk b-train"><b>${c.t}</b><span>רשימת האימון 🎯</span></div><div class="bk b-done"><b>${c.d}</b><span>קופת ה-V הירוק ✅</span></div></section>
   <ol class="path">${st.map(x=>`<li class="stp${x.n===nx?' now':''}${x.off?' off':''}"><div class="num">${x.n}</div><div>${x.n===nx?'<span class="tag">הצעד הבא ✨</span>':''}<h3>${x.t}</h3><p>${x.d}</p><div class="sl">${x.s}</div></div><button class="btn ${x.n===nx?'coral':'ghost'}" data-act="${x.a}"${x.off?' disabled':''}>${x.b}</button></li>`).join('')}</ol>
   <h2 style="margin:18px 2px 8px">🎮 משחקי תרגול</h2>
-  <div class="gm"><button class="gb" data-act="gScr"><span>🔤</span>סדרי את האותיות<small>מסדרות אותיות למילה</small></button><button class="gb" data-act="gMiss"><span>🧩</span>אות חסרה<small>משלימות מה שחסר</small></button><button class="gb" data-act="gHe"><span>🇮🇱</span>מעברית לאנגלית<small>רואות תרגום וכותבות</small></button><button class="gb" data-act="gSent"><span>💬</span>השלימי את המשפט<small>בוחרות וכותבות את המילה</small></button><button class="gb w2" data-act="gBld"><span>🧱</span>הרכבת מילה מצלילים<small>מחברות צלילים לפי הסדר</small></button></div>`}
+  <div class="gm"><button class="gb" data-act="gScr"><span>🔤</span>סדרי את האותיות<small>מסדרות אותיות למילה</small></button><button class="gb" data-act="gMiss"><span>🧩</span>אות חסרה<small>משלימות מה שחסר</small></button><button class="gb" data-act="gHe"><span>🇮🇱</span>מעברית לאנגלית<small>רואות תרגום וכותבות</small></button><button class="gb" data-act="gSent"><span>💬</span>השלימי את המשפט<small>בוחרות וכותבות את המילה</small></button><button class="gb" data-act="gEar"><span>🎧</span>שמיעה ובחירה<small>שומעות ובוחרות את האיות הנכון</small></button><button class="gb" data-act="gMem"><span>🃏</span>זיכרון זוגות<small>מילה ותרגום – מוצאות זוג</small></button><button class="gb w2" data-act="gBld"><span>🧱</span>הרכבת מילה מצלילים<small>מחברות צלילים לפי הסדר</small></button></div>`}
 
 /* ---------- stage 1: triage ---------- */
 function startTriage(){const q=S.words.filter(w=>w.st==='new').map(w=>w.id);if(!q.length){toast('כל המילים כבר נבדקו ✓');return}go({kind:'tri',q,i:0,known:0,learn:0,phase:'ask',auto:true,paint:pTri})}
@@ -748,11 +772,12 @@ function vTest(){const c=counts();if(!c.all){main.innerHTML=emptyCard();return}c
   ${wtPill('wt',S.settings.wt,[[20,'⏱️ 20 שנ׳'],[30,'⏱️ 30 שנ׳'],[0,'ללא']])}
   <p class="small">${tm?`${S.settings.wt} שניות לכל מילה – ואם הזמן עובר זה בסדר, ממשיכות בנחת (רק בונוס ⚡ נעלם).`:'בלי לחץ – כמה זמן שצריך.'}</p>
   <div class="buckets"><div class="bk b-done"><b>${c.d}</b><span>בקופה ✅</span></div><div class="bk b-train"><b>${c.t}</b><span>באימון 🎯</span></div><div class="bk"><b>${c.n}</b><span>חדשות</span></div></div>
-  <button class="btn coral wide big" data-act="start4">אני מוכנה – מתחילים! 🚀</button>${S.cert?`<button class="btn sun wide" data-act="cert">🏆 להציג את התעודה האחרונה</button>`:''}</section>`}
+  <button class="btn coral wide big" data-act="start4">אני מוכנה – מתחילים! 🚀</button>${c.all>=3?`<button class="btn sky wide" data-act="quick">⚡ מבחן בזק: ${Math.min(5,c.all)} מילים בהפתעה</button>`:''}${S.cert?`<button class="btn sun wide" data-act="cert">🏆 להציג את התעודה האחרונה</button>`:''}</section>`}
 function startTest(){if(!S.words.length)return;go({kind:'test',title:'מבחן מסכם 🏁',q:shuffle(S.words.map(w=>w.id)),i:0,ans:{},mk:{},auto:true,timed:S.settings.wt>0,paint:pTest})}
+function startQuick(){if(S.words.length<3){toast('צריך לפחות 3 מילים ברשימה');return}go({kind:'test',quick:true,title:'מבחן בזק ⚡',q:shuffle(S.words.map(w=>w.id)).slice(0,5),i:0,ans:{},mk:{},auto:true,timed:false,paint:pTest})}
 function startReview(){const q=shuffle(dueWords().map(w=>w.id)).slice(0,8);if(!q.length){toast('אין מילים לחזרה כרגע 🎉');return}go({kind:'test',review:true,title:'חזרה יומית 🔁',q,i:0,ans:{},mk:{},auto:true,timed:false,paint:pTest})}
 function pTest(){const d=drill;if(d.i>=d.q.length)return testEnd();const w=byId(d.q[d.i]);cur=w;
-  main.innerHTML=head(d.title,`מילה ${d.i+1} מתוך ${d.q.length}`)+dots(d.i,d.q.length)+`<section class="card"><p class="lead center">${d.review?'מילים שכבר למדת – בודקות שהן עדיין בראש 🔁':'מקשיבים וכותבים – בהצלחה! 🍀'}</p>${audioHTML(w)}${answerHTML()}</section>`;
+  main.innerHTML=head(d.title,`מילה ${d.i+1} מתוך ${d.q.length}`)+dots(d.i,d.q.length)+`<section class="card"><p class="lead center">${d.review?'מילים שכבר למדת – בודקות שהן עדיין בראש 🔁':d.quick?'5 מילים בהפתעה – כמו בוחן קטן בכיתה ⚡':'מקשיבים וכותבים – בהצלחה! 🍀'}</p>${audioHTML(w)}${answerHTML()}</section>`;
   arm({w,live:false,defer:true,done:(ok,typed,img)=>{d.ans[w.id]=img?{img}:{v:typed};d.i++;d.auto=true;sfx('tap');paint();window.scrollTo(0,0)}});
   if(d.auto){d.auto=false;autoSay(w)}}
 function testEnd(){const d=drill,n=d.q.length;
@@ -763,11 +788,12 @@ function testEnd(){const d=drill,n=d.q.length;
     `<button class="btn sky wide big" data-act="finishReview">לתוצאות ←</button>`;return}
   if(!d.graded){d.graded=1;d.wrong=[];d.q.forEach(id=>{const w=byId(id),a=d.ans[id]||{};const ok=a.img?d.mk[id]===true:eq(a.v,w.en);mark(ok);
       perf(w,ok,a.img?null:a.v);if(ok){w.st='done';w.streak=2;w.wrong='';good(w)}else{w.st='train';w.streak=0;w.wrong=a.img?'':(a.v||'');w.miss++;d.wrong.push(id)}});
-    if(!d.review){S.stats.tests++;S.tests=(Array.isArray(S.tests)?S.tests:[]).concat([{d:dayStr(new Date()),p:Math.round((n-d.wrong.length)/n*100),n}]).slice(-12);
+    if(d.quick&&!d.wrong.length)S.stats.quick=(+S.stats.quick||0)+1;
+    if(!d.review&&!d.quick){S.stats.tests++;S.tests=(Array.isArray(S.tests)?S.tests:[]).concat([{d:dayStr(new Date()),p:Math.round((n-d.wrong.length)/n*100),n}]).slice(-12);
       if(!d.wrong.length){S.cert={name:S.kid,list:S.name||'המילים שלי',n,date:new Date().toLocaleDateString('he-IL')};save();drill={kind:'cert',paint:pCert};sfx('fan');setTimeout(confetti,150);return paint()}}
     save();sfx(d.wrong.length?'ok':'fan');if(!d.wrong.length)setTimeout(confetti,150)}
   const k=d.wrong.length;updTop();if(d.fastN)setTimeout(()=>toast('⚡ בונוס מהירות על '+d.fastN+' מילים!'),900);
-  main.innerHTML=head(d.title+' · תוצאות')+`<section class="card center"><div class="emo">${k?'💪':'🌟'}</div><h2>${k?`כתבת נכון ${n-k} מתוך ${n}!`:(d.review?'כל המילים עדיין בראש! 🌟':'מושלם!')}</h2>${k?`<p>${k<=2?'כמעט מושלם! עוד קצת אימון ואת שם.':'כל טעות היא עוד צעד בלמידה.'} המילים האלה חזרו לרשימת האימון 🎯</p>`:''}</section>
+  main.innerHTML=head(d.title+' · תוצאות')+`<section class="card center"><div class="emo">${k?'💪':'🌟'}</div><h2>${k?`כתבת נכון ${n-k} מתוך ${n}!`:(d.review?'כל המילים עדיין בראש! 🌟':d.quick?`מושלם! ${n} מתוך ${n} בבוחן הבזק ⚡`:'מושלם!')}</h2>${k?`<p>${k<=2?'כמעט מושלם! עוד קצת אימון ואת שם.':'כל טעות היא עוד צעד בלמידה.'} המילים האלה חזרו לרשימת האימון 🎯</p>`:''}</section>
   ${d.wrong.map(id=>{const w=byId(id),a=d.ans[id]||{};return `<section class="card"><div class="word sm" dir="ltr">${segHTML(w.en)}</div>${hintHTML(w)}${a.img?`<div class="rvimg lines" style="margin-top:8px"><img src="${a.img}" alt="הכתיבה שלך"></div>`:compareHTML(a.v||'',w.en)}</section>`}).join('')}
   ${k?'<button class="btn coral wide big" data-act="start2">לאימון המילים 🔍</button>':''}<button class="btn ghost wide" data-act="exit">חזרה למסך הראשי</button>`}
 function pCert(){const c=S.cert;if(!c)return exitDrill();main.innerHTML=head('תעודה 🏆')+`<section class="cert"><div class="emo">🏆</div><div class="ct">תעודת מוכנות להכתבה באנגלית</div><div class="cn">${esc(c.name||'אלופת האנגלית')}</div><div class="cbig">מוכנה ב-100% להכתבה!</div><p>כתבת נכון את כל ${c.n} המילים ברשימה ״${esc(c.list)}״</p><div class="small">${esc(c.date)}</div><div class="seal">100</div></section><button class="btn coral wide big" data-act="exit">חזרה למסך הראשי</button>`}
@@ -775,7 +801,7 @@ function pCert(){const c=S.cert;if(!c)return exitDrill();main.innerHTML=head('ת
 /* ---------- practice games (only the words in the list) ---------- */
 const rank=w=>w.st==='train'?0:w.st==='new'?1:2;
 function pickWords(f){return shuffle(S.words.filter(f)).sort((a,b)=>rank(a)-rank(b)).slice(0,8)}
-function gameEnd(d,title,act){const great=d.score>=d.q.length-1;if(!d.ended){d.ended=1;if(great){sfx('fan');setTimeout(confetti,150)}else sfx('ok')}
+function gameEnd(d,title,act){const great=d.score>=d.q.length-1;if(!d.ended){d.ended=1;S.stats.games=(+S.stats.games||0)+1;if(d.kind==='ear'&&d.score===d.q.length)S.stats.ear=(+S.stats.ear||0)+1;save();if(great){sfx('fan');setTimeout(confetti,150)}else sfx('ok')}
   main.innerHTML=head(title+' · סיכום')+`<section class="card center"><div class="emo">${great?'🏆':'💪'}</div><h2>${d.score} מתוך ${d.q.length} – ${great?'מדהים!':'יפה מאוד, עוד סיבוב ותהיי שם!'}</h2><button class="btn coral wide big" data-act="${act}">סיבוב נוסף 🔄</button><button class="btn ghost wide" data-act="exit">חזרה למסך הראשי</button></section>`}
 function gNext(){const d=drill;d.i++;d.phase=d.start;d.mask=null;d.pool=null;d.opts=null;d.bs=null;d.wr=0;d.gf=null;d.sl=null;d.said=false;d.showHe=false;paint();window.scrollTo(0,0)}
 const nextBtn=d=>`<button class="btn coral wide big" data-act="gnext">${d.i+1<d.q.length?'הבאה ←':'לסיכום ←'}</button>`;
@@ -905,11 +931,11 @@ function openSettings(){const s=S.settings;
   $('#kid').oninput=e=>{S.kid=e.target.value.trim();save()};$('#tdate').onchange=e=>{S.testDate=e.target.value;save()};$('#prize').oninput=e=>{S.prize=e.target.value.trim().slice(0,60);save()};
   $('#bkfile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(doImport)}}
 function closeSheet(){$('#sheet').hidden=true;if(drill)paint();else render()}
-const backupJson=()=>JSON.stringify({app:'hachtava',v:2,name:S.name,kid:S.kid,words:S.words,stats:S.stats,cert:S.cert,setId:S.setId,testDate:S.testDate,tests:S.tests},null,1);
+const backupJson=()=>JSON.stringify({app:'hachtava',v:2,name:S.name,kid:S.kid,words:S.words,stats:S.stats,badges:S.badges,cert:S.cert,setId:S.setId,testDate:S.testDate,tests:S.tests},null,1);
 function copy(txt){const fail=()=>{const b=$('#bk');if(b){b.value=txt;b.select()}toast('סמנו והעתיקו את הטקסט בתיבה')};try{navigator.clipboard.writeText(txt).then(()=>toast('הועתק ✓'),fail)}catch(e){fail()}}
 function doImport(t){t=String(t||'').trim();if(!t){toast('הדביקו קודם גיבוי בתיבה');return}
   if(/^(https?:\/\/\S*#state=|state=)?[zp]\.[\w\-]{10,}$/.test(t)){decState(t.split(/state=/).pop()).then(o=>{importState(o);$('#sheet').hidden=true;drill=null;tab='path';render();toast('התקדמות סונכרנה בהצלחה! ממשיכים מאותה נקודה 🎯')}).catch(()=>toast('לא הצלחתי לקרוא את הקוד 😕'));return}
-  try{const o=JSON.parse(t);if(o&&Array.isArray(o.words)){const ws=cleanWords(o.words);if(!ws.length)throw 0;S.words=ws;S.name=String(o.name||'');S.kid=String(o.kid||S.kid||'');if(o.stats)S.stats=Object.assign(blank().stats,o.stats);S.cert=o.cert||null;S.setId=String(o.setId||SET.id);S.testDate=String(o.testDate||'');S.tests=Array.isArray(o.tests)?o.tests:[];save();$('#sheet').hidden=true;drill=null;tab='path';render();toast('הגיבוי שוחזר ✓');return}}catch(e){}
+  try{const o=JSON.parse(t);if(o&&Array.isArray(o.words)){const ws=cleanWords(o.words);if(!ws.length)throw 0;S.words=ws;S.name=String(o.name||'');S.kid=String(o.kid||S.kid||'');if(o.stats)S.stats=Object.assign(blank().stats,o.stats);S.cert=o.cert||null;S.setId=String(o.setId||SET.id);S.testDate=String(o.testDate||'');S.tests=Array.isArray(o.tests)?o.tests:[];mergeBadges(o.badges);save();$('#sheet').hidden=true;drill=null;tab='path';render();toast('הגיבוי שוחזר ✓');return}}catch(e){}
   const ws=parse(t);if(!ws.length){toast('לא הצלחתי לקרוא את הגיבוי 😕');return}
   ask(`לטעון ${ws.length} מילים כרשימה חדשה?`,'כן, לטעון').then(ok=>{if(!ok)return;recClear();S.words=ws;S.cert=null;S.setId=SET.id;save();$('#sheet').hidden=true;drill=null;tab='list';render();toast('הרשימה נטענה ✓')})}
 function dlgShow(html){$('#dlgin').innerHTML=html;$('#dlg').hidden=false}
@@ -929,7 +955,7 @@ const ACT={
   exit:exitDrill, gHe:startHe, gMiss:startMiss, gScr:startScr, gSent:startSent, review:startReview, gnext:gNext, sentHe:sentToggle, sentSay, report:openReport, openSet:openSettings, restoreSet, start1:startTriage, start2:startDetect, start3:startTeach, start4:startTest,
   tnext1(){drill.i++;drill.phase='ask';drill.auto=true;paint();window.scrollTo(0,0)},
   hide(){const w=cur;if(w&&w.ladder){bsInit(drill,w);drill.phase='lad1'}else drill.phase='write';drill.flash='';paint();window.scrollTo(0,0)},
-  gBld:startBld,
+  gBld:startBld, gEar:startEar, gMem:startMem, quick:startQuick,
   lhint(){if(A){A.hintOn=true;A.slip=true;if(!A.first){const t=norm(A.w.en);A.first=A.v+t.slice(A.v.length)}liveHint()}},
   slhint(){if(SL){SL.hint=true;paint()}},
   bb(){const d=drill,bs=d&&d.bs;if(bs&&bs.picked.length){bs.picked.pop();const y=window.scrollY;paint();window.scrollTo(0,y)}},
@@ -986,6 +1012,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(ds.scb){const d=drill;if(d&&d.kind==='scr'&&d.phase==='play'){d.picked.pop();const y=window.scrollY;paint();window.scrollTo(0,y)}return}
   if(ds.scs){const d=drill;if(d&&d.kind==='scr'&&d.phase==='play'){d.picked=[];d.pool=shuffle(d.pool);const y=window.scrollY;paint();window.scrollTo(0,y)}return}
   if(ds.opt){sentPick(ds.opt);return}
+  if(ds.ear!==undefined){earPick(+ds.ear);return}
+  if(ds.mc!==undefined){memPick(+ds.mc);return}
   if(ds.tgl){toggle(ds.tgl,t);return}
   const a=ds.act;if(a&&ACT[a])ACT[a](t)});
 document.addEventListener('keydown',e=>{if((!A&&!SL)||S.settings.mode!=='type'||S.settings.kb!=='custom'||e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.closest&&e.target.closest('input,textarea'))return;
@@ -1025,7 +1053,7 @@ function dailyTick(){
     if(S.stats.daySec>=DAILY_GOAL&&S.stats.starDay!==t){S.stats.starDay=t;S.stats.starDays=(+S.stats.starDays||0)+1;S.stats.starList=starList().concat(t).slice(-21);saveQ();sfx('fan');setTimeout(confetti,100);const wk=weekStars();toast(S.prize&&wk.n===PRIZE_GOAL?`🎁 ${wk.n} כוכבים השבוע! הרווחת: ${S.prize}`:'⭐⭐⭐ כל הכבוד! השלמת 10 דקות תרגול היום!')}}
   refreshDaily()}
 function dailyCard(){const s=dailySec(),sp=+S.stats.speed||0;
-  return `<section class="card dtcard"><div class="dtm">${dtmText()}</div><div class="dtb"><i id="dtbar" style="width:${Math.min(100,s/DAILY_GOAL*100)}%"></i></div>${weekHTML()}${S.stats.starDays?`<div class="small center">⭐ ${S.stats.starDays} ימים עם 10 דקות תרגול</div>`:''}${sp?`<div class="small center">⚡ בונוסי מהירות: ${sp}</div>`:''}</section>`}
+  return `<section class="card dtcard"><div class="dtm">${dtmText()}</div><div class="dtb"><i id="dtbar" style="width:${Math.min(100,s/DAILY_GOAL*100)}%"></i></div>${weekHTML()}${S.stats.starDays?`<div class="small center">⭐ ${S.stats.starDays} ימים עם 10 דקות תרגול</div>`:''}${sp?`<div class="small center">⚡ בונוסי מהירות: ${sp}</div>`:''}<button class="stk" data-tab="stick">🏅 ${(S.badges||[]).length} מתוך ${BADGES.length} מדבקות באלבום · 🔥 ${streakNow()} ${streakNow()===1?'יום':'ימים'} ברצף</button></section>`}
 function vPath(){vPath0();if(!main.querySelector('.card'))return;main.insertAdjacentHTML('afterbegin',dailyCard());main.insertAdjacentHTML('beforeend','<button class="btn sky wide" data-act="sendMia" style="margin-top:10px">המשך במכשיר אחר / שלח למיה 📲</button>')}
 
 /* ---- weekly stars and prize ---- */
@@ -1077,7 +1105,7 @@ async function ocrPhoto(file){if(!file)return;const st=$('#ocrst');const show=t=
 const b64u=u=>{let s='';for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unb64u=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
 async function pipeBytes(u8,C,fmt){const st=new Blob([u8]).stream().pipeThrough(new C(fmt));return new Uint8Array(await new Response(st).arrayBuffer())}
-function syncState(){return{app:'hachtava',v:3,t:S.upd||Date.now(),name:S.name,kid:S.kid,setId:S.setId,testDate:S.testDate,tests:S.tests,cert:S.cert,stats:S.stats,combo:S.combo||0,prize:S.prize||'',
+function syncState(){return{app:'hachtava',v:3,t:S.upd||Date.now(),name:S.name,kid:S.kid,setId:S.setId,testDate:S.testDate,tests:S.tests,cert:S.cert,stats:S.stats,combo:S.combo||0,prize:S.prize||'',badges:S.badges||[],
   words:S.words.map(w=>w.emb?{id:w.id,en:w.en,emb:1,st:w.st,streak:w.streak,wrong:w.wrong,miss:w.miss,days:w.days,lastOk:w.lastOk,fails:w.fails,ladder:w.ladder,errs:w.errs}:w)}}
 async function encState(){const raw=new TextEncoder().encode(JSON.stringify(syncState()));
   if(window.CompressionStream){try{return 'z.'+b64u(await pipeBytes(raw,CompressionStream,'deflate-raw'))}catch(e){}}
@@ -1087,7 +1115,7 @@ function importState(o){if(!o||o.app!=='hachtava'||!Array.isArray(o.words)||!o.w
   if(o.words.every(w=>w&&w.emb)&&o.setId===SET.id){S.words=o.words.map(w=>mkW(String(w.en),'',cleanWords([Object.assign({he:'x'},w)])[0]));S.setId='';applySet()}
   else{S.words=cleanWords(o.words);S.setId=String(o.setId||SET.id)}
   S.name=String(o.name||S.name||'');S.kid=String(o.kid||S.kid||'');S.testDate=String(o.testDate||'');S.tests=Array.isArray(o.tests)?o.tests:[];S.cert=o.cert||null;S.combo=+o.combo||0;if(typeof o.prize==='string')S.prize=o.prize.slice(0,60);
-  if(o.stats)S.stats=Object.assign(blank().stats,o.stats);
+  if(o.stats)S.stats=Object.assign(blank().stats,o.stats);mergeBadges(o.badges);
   S.upd=+o.t||Date.now();saveQ()}
 async function sendToMia(){toast('מכין קישור… ⏳');let code;try{code=await encState()}catch(e){toast('לא הצלחתי להכין את הקישור 😕');return}
   LINK=HOME_URL+'#state='+code;
@@ -1139,10 +1167,78 @@ function v8boot(){setInterval(dailyTick,1000);refreshDaily();
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!drill&&cloudOK())cloudPull()});
   receiveHash().then(got=>{if(!got)cloudPull()})}
 
+/* ---------- v9: sticker album, live day streak, listen & pick, memory pairs ---------- */
+function streakNow(){const l=S.stats.last;if(!l)return 0;const y=new Date();y.setDate(y.getDate()-1);return (l===dayStr(new Date())||l===dayStr(y))?(+S.stats.days||0):0}
+const teachFull=()=>{const m=/^(\d+)\/(\d+)$/.exec(String(S.stats.teach||''));return !!m&&+m[1]>0&&m[1]===m[2]};
+const BADGES=[
+  ['first','🌱','צעד ראשון','תשובה נכונה ראשונה',()=>S.stats.correct>=1],
+  ['c10','⭐','10 תשובות נכונות','עונות נכון 10 פעמים',()=>S.stats.correct>=10],
+  ['c50','🌟','50 תשובות נכונות','עונות נכון 50 פעמים',()=>S.stats.correct>=50],
+  ['c150','💫','150 תשובות נכונות','עונות נכון 150 פעמים',()=>S.stats.correct>=150],
+  ['w1','✅','מילה ראשונה בקופה','מילה אחת עוברת לקופת ה-V',()=>counts().d>=1],
+  ['half','🎯','חצי מהמילים בקופה','חצי מהרשימה בקופת ה-V',()=>{const c=counts();return c.all>0&&c.d*2>=c.all}],
+  ['all','🏆','כל המילים בקופה','כל הרשימה בקופת ה-V',()=>{const c=counts();return c.all>0&&c.d===c.all}],
+  ['s3','🔥','3 ימים ברצף','מתרגלות 3 ימים רצופים',()=>(+S.stats.days||0)>=3],
+  ['s5','🔥','5 ימים ברצף','מתרגלות 5 ימים רצופים',()=>(+S.stats.days||0)>=5],
+  ['s7','🌈','שבוע שלם ברצף','מתרגלות 7 ימים רצופים',()=>(+S.stats.days||0)>=7],
+  ['t10','⏱️','10 דקות ביום','משלימות 10 דקות תרגול ביום',()=>(+S.stats.starDays||0)>=1],
+  ['wk5','🎁','5 כוכבים בשבוע','5 ימים עם כוכב באותו שבוע',()=>weekStars().n>=5],
+  ['cert','📜','תעודת מוכנות','100% במבחן המסכם',()=>!!S.cert],
+  ['quick','⚡','בוחן בזק מושלם','כל המילים נכונות בבוחן הבזק',()=>(+S.stats.quick||0)>=1],
+  ['teach','🧑‍🏫','מורה אלופה','תופסות את כל הטעויות של דני',teachFull],
+  ['ear','🎧','אוזן זהב','סיבוב מושלם בשמיעה ובחירה',()=>(+S.stats.ear||0)>=1],
+  ['mem','🧠','זיכרון של פיל','זיכרון זוגות עם 3 טעויות לכל היותר',()=>(+S.stats.mem||0)>=1],
+  ['fast','💨','מהירה כמו ברק','5 בונוסי מהירות',()=>(+S.stats.speed||0)>=5],
+  ['g10','🎮','10 משחקים','מסיימות 10 סיבובי משחק',()=>(+S.stats.games||0)>=10],
+  ['g30','👑','30 משחקים','מסיימות 30 סיבובי משחק',()=>(+S.stats.games||0)>=30],
+  ['c300','🦄','300 תשובות נכונות','עונות נכון 300 פעמים',()=>S.stats.correct>=300]];
+var BNEW=[];
+function cleanBadges(a){const ids=new Set(BADGES.map(b=>b[0])),seen=new Set();return (Array.isArray(a)?a:[]).filter(b=>b&&ids.has(b.id)&&!seen.has(b.id)&&seen.add(b.id)).map(b=>({id:String(b.id),d:String(b.d||'').slice(0,12)}))}
+function mergeBadges(a){const cur=cleanBadges(S.badges),have=new Set(cur.map(b=>b.id));cleanBadges(a).forEach(b=>{if(!have.has(b.id)){cur.push(b);have.add(b.id)}});S.badges=cur}
+function badgeScan(){if(!Array.isArray(S.badges))S.badges=[];const have=new Set(S.badges.map(b=>b.id));
+  BADGES.forEach(b=>{if(have.has(b[0]))return;let ok=false;try{ok=!!b[4]()}catch(e){}if(ok){S.badges.push({id:b[0],d:dayStr(new Date())});BNEW.push(b[0])}});return BNEW.length}
+function badgeToast(){if(!BNEW.length)return;const n=BNEW.length,b=BADGES.find(x=>x[0]===BNEW[n-1]);BNEW=[];
+  setTimeout(()=>{toast(n===1&&b?`🏅 מדבקה חדשה באלבום: ${b[1]} ${b[2]}!`:`🏅 ${n} מדבקות חדשות באלבום!`,drill?null:['לאלבום','openStick']);if(!drill)sfx('ok')},900)}
+function vStick(){const got=new Map(cleanBadges(S.badges).map(b=>[b.id,b.d])),n=got.size,st=streakNow();
+  main.innerHTML=`<section class="hero"><div class="flame"><b>🔥</b><div><div class="fn">${st} ${st===1?'יום':'ימים'} ברצף</div><p>${st?'כל יום של תרגול שומר על האש דולקת!':'מתרגלות היום, והרצף מתחיל מחדש 💪'}</p></div></div><div class="chips"><span class="chip">🏅 ${n} מתוך ${BADGES.length} מדבקות</span><span class="chip">⭐ ${S.stats.correct} תשובות נכונות</span></div></section>
+  <section class="card"><h2>אלבום המדבקות שלי</h2><p class="small" style="margin:0">כל מדבקה נשארת באלבום לתמיד. מתחת למדבקות האפורות כתוב איך משיגים אותן.</p></section>
+  <div class="album">${BADGES.map(b=>{const d=got.get(b[0]);return `<div class="sticker ${d?'on':'off'}"><i aria-hidden="true">${b[1]}</i><b>${esc(b[2])}</b><small>${d?'הושג ✓':esc(b[3])}</small></div>`}).join('')}</div>`}
+/* listen & pick the right spelling */
+function earOpts(w){const t=w.en.toLowerCase(),set=new Set([t]);let g=0;
+  while(set.size<4&&g++<60){const m=mistake(t);if(m&&/^[a-z' ]+$/.test(m)&&m!==t)set.add(m)}
+  g=0;while(set.size<4&&g++<60&&t.length>1){const i=Math.random()*(t.length-1)|0;const m=Math.random()<.5?t.slice(0,i)+t[i+1]+t[i]+t.slice(i+2):t.slice(0,i+1)+t[i]+t.slice(i+1);if(m!==t)set.add(m)}
+  return shuffle([...set])}
+function startEar(){const q=pickWords(w=>w.en.length>=2).map(w=>w.id);if(!q.length){toast('אין מילים מתאימות');return}go({kind:'ear',q,i:0,score:0,phase:'pick',start:'pick',paint:pEar})}
+function pEar(){const d=drill;disarm();if(d.i>=d.q.length)return gameEnd(d,'שמיעה ובחירה','gEar');const w=byId(d.q[d.i]);cur=w;
+  if(!d.opts){d.opts=earOpts(w);d.dis=[];d.wrongTry=false}
+  const body=d.phase==='pick'?`<p class="lead center">מקשיבות למילה ובוחרות את האיות הנכון 🎧</p>${hintHTML(w)}${audioHTML(w)}<div class="opts" dir="ltr">${d.opts.map((o,k)=>`<button class="opt" data-ear="${k}"${d.dis.includes(k)?' disabled':''}>${esc(o)}</button>`).join('')}</div><p class="small center">רק אחת כתובה נכון. שימי לב לכל אות 🔍</p>`
+    :`<div class="res ${d.ok?'good':'soft'}">${d.ok?'✅ אוזן זהב! בחרת נכון מהפעם הראשונה':'🎯 מצאת! בפעם הבאה, מהפעם הראשונה'}</div><div class="wordbox done" dir="ltr"><div class="word sm">${segHTML(w.en)}</div></div>${nextBtn(d)}`;
+  main.innerHTML=head('שמיעה ובחירה 🎧',`שאלה ${d.i+1} מתוך ${d.q.length}`)+dots(d.i,d.q.length)+`<section class="card">${body}</section>`;
+  if(d.phase==='pick'&&!d.said){d.said=true;autoSay(w)}}
+function earPick(k){const d=drill;if(!d||d.kind!=='ear'||d.phase!=='pick'||d.dis.includes(k))return;const w=byId(d.q[d.i]);
+  if(eq(d.opts[k],w.en)){d.ok=!d.wrongTry;if(d.ok)d.score++;mark(d.ok);sfx('ok');d.phase='res';save()}
+  else{sfx('bump');d.dis.push(k);if(!d.wrongTry){d.wrongTry=true;w.miss++;save()}toast('לא זאת. הקשיבי שוב 🎧');if(hasAudio(w))setTimeout(()=>speakWord(w,true),300)}
+  const y=window.scrollY;paint();window.scrollTo(0,y)}
+/* memory pairs: English word + Hebrew translation */
+function startMem(){const pool=shuffle(S.words.filter(w=>w.he));if(pool.length<3){toast('צריך לפחות 3 מילים עם תרגום ✏️');return}const ws=pool.slice(0,6);
+  go({kind:'mem',q:ws.map(w=>w.id),cards:shuffle(ws.flatMap(w=>[{id:w.id,t:'en'},{id:w.id,t:'he'}])),up:[],done:[],moves:0,miss:0,lock:false,paint:pMem})}
+function pMem(){const d=drill;disarm();const n=d.q.length;if(d.done.length===n)return memEnd(d);
+  main.innerHTML=head('זיכרון זוגות 🃏',`${d.done.length} מתוך ${n} זוגות`)+`<section class="card"><p class="lead center">הופכות שני קלפים: מילה באנגלית והתרגום שלה 🃏</p><div class="mstat"><span>🔄 ניסיונות: ${d.moves}</span><span>✅ זוגות: ${d.done.length}/${n}</span></div><div class="mem">${d.cards.map((c,k)=>{const w=byId(c.id);if(!w)return '';const ok=d.done.includes(c.id),open=ok||d.up.includes(k);
+    return `<button class="mc${ok?' ok':open?' up':''}" data-mc="${k}"${ok?' disabled':''} aria-label="${open?'':'קלף סגור'}">${open?(c.t==='en'?`<span class="en" dir="ltr">${esc(w.en)}</span>`:`<span class="he">${esc(w.he)}</span>`):'✦'}</button>`}).join('')}</div></section>`}
+function memPick(k){const d=drill;if(!d||d.kind!=='mem'||d.lock)return;const c=d.cards[k];if(!c||d.up.includes(k)||d.done.includes(c.id))return;sfx('tap');d.up.push(k);
+  if(c.t==='en'){const w=byId(c.id);if(w&&hasAudio(w))speakWord(w,false)}
+  if(d.up.length===2){d.moves++;const a=d.cards[d.up[0]],b=d.cards[d.up[1]];
+    if(a.id===b.id){d.done.push(a.id);d.up=[];setTimeout(()=>sfx('ok'),150);mark(false)}
+    else{d.miss++;d.lock=true;setTimeout(()=>sfx('bump'),150);setTimeout(()=>{if(drill!==d)return;d.up=[];d.lock=false;const y=window.scrollY;paint();window.scrollTo(0,y)},1200)}}
+  const y=window.scrollY;paint();window.scrollTo(0,y)}
+function memEnd(d){const n=d.q.length,great=d.miss<=3;if(!d.ended){d.ended=1;S.stats.games=(+S.stats.games||0)+1;if(great)S.stats.mem=(+S.stats.mem||0)+1;save();sfx('fan');if(great)setTimeout(confetti,150)}
+  main.innerHTML=head('זיכרון זוגות · סיכום')+`<section class="card center"><div class="emo">${great?'🧠':'🃏'}</div><h2>מצאת את כל ${n} הזוגות ב-${d.moves} ניסיונות!</h2><p>${great?'זיכרון של פיל! 🐘':'בסיבוב הבא, נסי בפחות ניסיונות 💪'}</p><button class="btn coral wide big" data-act="gMem">סיבוב נוסף 🔄</button><button class="btn ghost wide" data-act="exit">חזרה למסך הראשי</button></section>`}
+Object.assign(ACT,{openStick(){drill=null;tab='stick';render()}});
+
 QUIET=1;load();applySet();QUIET=0;buildKb();pickVoice();
 if(!S.words.length)tab='list';
 if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{const was=ttsOk;pickVoice();if(was!==ttsOk&&ttsOk===false&&drill&&!A)paint()};
-render();recInit();v8boot();
+badgeScan();if(BNEW.length)saveQ();render();recInit();v8boot();
 if(window.claude&&typeof window.claude.use==='function'){
   window.claude.use('tts').then(t=>{cTTS=t||null}).catch(()=>{});
   window.claude.use('downloads').then(d=>{cDL=d||null}).catch(()=>{});
