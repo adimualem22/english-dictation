@@ -285,6 +285,22 @@ body.kbon .toast{bottom:calc(268px + env(safe-area-inset-bottom))}
 .dtb{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}.dtb i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--coral));transition:width .5s}
 .voice.err{color:#b3261e}.voice.ok{color:#0f6d36}
 .dhead .dtm{flex-basis:100%;text-align:center}
+/* next step button; compact practice screen */
+.hero .next{position:relative;z-index:1;margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.25}
+.hero .next small{font-size:13px;font-weight:700}
+body.drill .dhead{flex-wrap:nowrap;margin-bottom:6px}
+body.drill .dhead .dtm{display:none}
+body.drill .back{flex:none}
+body.kbon .top{position:static}
+body.kbon .steps{margin-bottom:6px}
+body.kbon main .card{padding-top:10px}
+body.kbon main .lead{font-size:14px;line-height:1.35;margin:0 0 4px}
+body.kbon .hint{padding:2px 12px;margin:0}
+body.kbon .audio{margin:6px 0 0}
+body.kbon .audio .btn{min-height:48px;font-size:16px}
+body.kbon .audio+.btn.sent2{min-height:40px;margin:6px 0 0;font-size:15px}
+body.kbon .autot{min-height:28px;margin:0 auto}
+body.kbon .pad{margin-top:2px}
 /* v9: stickers, memory, listen & pick, new look */
 .stk{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;border:0;border-radius:14px;background:var(--soft);min-height:46px;font-weight:800;font-size:15px;color:var(--grapeD)}
 .flame{display:flex;align-items:center;gap:14px}.flame b{font-size:46px;line-height:1}.flame .fn{font-size:30px;font-weight:900;line-height:1.1}
@@ -503,7 +519,9 @@ function handHTML(){return `<div class="tools">${PENS.map(c=>`<button class="pen
 function arm(o){disarm();A=Object.assign({v:'',slip:false,first:'',fired:false},o);tmArm();
   if(S.settings.mode==='hand'){requestAnimationFrame(setupCanvas);return}
   const c=S.settings.kb==='custom';$('#kb').hidden=!c;document.body.classList.toggle('kbon',c);
-  if(c)updAns();else{const i=$('#ansin');$('#ansform').onsubmit=e=>{e.preventDefault();submit(i.value)};i.oninput=()=>devInput(i);setTimeout(()=>{try{i.focus()}catch(e){}},60)}}
+  if(c){updAns();requestAnimationFrame(showAns)}else{const i=$('#ansin');$('#ansform').onsubmit=e=>{e.preventDefault();submit(i.value)};i.oninput=()=>devInput(i);setTimeout(()=>{try{i.focus()}catch(e){}},60)}}
+/* keep the answer box above the app keyboard on short screens */
+function showAns(){const a=document.querySelector('.ansbox');if(!a||$('#kb').hidden)return;const over=a.getBoundingClientRect().bottom+8-$('#kb').getBoundingClientRect().top;if(over>0)window.scrollBy(0,over)}
 /* ---------- adaptive engine: diagnosis, guided fix, chunk builder, ladder, combo, live hints ---------- */
 let SL=null;
 const VOW='aeiou';
@@ -664,7 +682,7 @@ function mistake(word){const w=word.toLowerCase();const o=RULES.map(f=>f(w)).fil
 
 /* ---------- shell ---------- */
 function updTop(){const c=counts();$('#pbar').style.width=(c.all?c.d/c.all*100:0)+'%';$('#ptxt').innerHTML=`✅ ${c.d}/${c.all} · <bdi>⏱️${mmss(dailySec())}</bdi>`;$('#muteBtn').textContent=S.settings.mute?'🔕':'🔔'}
-function render(){updTop();document.body.classList.toggle('drill',!!drill);$('#nav').hidden=!!drill;
+function render(){if(tab!=='list'||drill)unlockedUntil=0;updTop();document.body.classList.toggle('drill',!!drill);$('#nav').hidden=!!drill;
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   if(drill)return drill.paint();disarm();({path:vPath,teacher:vTeacher,test:vTest,list:vList,stick:vStick})[tab||'path']();badgeToast();window.scrollTo(0,0)}
 function paint(){updTop();drill.paint();if(!A&&!SL)badgeToast()}
@@ -683,7 +701,7 @@ function vPath0(){const c=counts();if(!c.all){main.innerHTML=emptyCard();return}
     {n:3,t:'הפוך תפקידים – את המורה!',d:'דני המבולבל טועה – את מתקנת ונותנת חותמת.',s:'משחק לחיזוק',a:'start3',b:'לשחק'},
     {n:4,t:'מבחן מוכנות מסכם',d:'כמו בכיתה, בלי רמזים. בסוף – תעודה!',s:`${c.d} מתוך ${c.all} מילים בקופה`,a:'start4',b:'למבחן'}];
   const chip=dl===null||dl<0?'':`<span class="chip">${dl===0?'היום ההכתבה! 🍀':`📅 עוד ${dl} ${dl===1?'יום':'ימים'} להכתבה`}</span>`;
-  main.innerHTML=`<section class="hero"><h1>היי ${esc(S.kid||'אלופה')}! 👋</h1><p>רשימת השבוע: <b>${esc(S.name||'המילים שלי')}</b> · ${c.all} מילים</p><div class="chips"><span class="chip">🔥 ${streakNow()} ${streakNow()===1?'יום':'ימים'} ברצף</span><span class="chip">⭐ ${S.stats.correct} תשובות נכונות</span>${chip}</div></section>
+  main.innerHTML=`<section class="hero"><h1>היי ${esc(S.kid||'אלופה')}! 👋</h1><p>רשימת השבוע: <b>${esc(S.name||'המילים שלי')}</b> · ${c.all} מילים</p><div class="chips"><span class="chip">🔥 ${streakNow()} ${streakNow()===1?'יום':'ימים'} ברצף</span><span class="chip">⭐ ${S.stats.correct} תשובות נכונות</span>${chip}</div><button class="btn sun wide big next" data-act="${st[nx-1].a}"><small>הצעד הבא ✨</small>${st[nx-1].t}</button></section>
   ${readyHTML(R)}
   ${due?`<section class="card"><h3>🔁 חזרה יומית</h3><p>${due===1?'מילה אחת שלמדת':`${due} מילים שלמדת`} בימים קודמים. בודקות שהן עדיין בראש!</p><button class="btn sun wide" data-act="review">מתחילות חזרה</button></section>`:''}
   <section class="buckets"><div class="bk"><b>${c.n}</b><span>חדשות לבדיקה</span></div><div class="bk b-train"><b>${c.t}</b><span>רשימת האימון 🎯</span></div><div class="bk b-done"><b>${c.d}</b><span>קופת ה-V הירוק ✅</span></div></section>
@@ -907,9 +925,12 @@ function openReport(){const R=readiness(),T=S.tests.slice(-5).reverse();
 /* ---------- settings ---------- */
 function voiceStatus(){const e=engine();const n=('speechSynthesis' in window)?(speechSynthesis.getVoices()||[]).filter(v=>/^en/i.test(v.lang)).length:0;
   return `מילות השבוע מושמעות מהקלטות מובנות באפליקציה (לא תלוי בטלפון). מילים שנוספו ידנית: ${ENGINE_NAME[e]}.<br>בדיקה טכנית: הקראת טלפון ${'speechSynthesis' in window?'קיימת':'לא קיימת'} · קולות באנגלית: ${n} · ${isWV?'בתוך אפליקציה':'בדפדפן'}${ssBroken?' · קול הטלפון לא הגיב':''}${msFailed?' · הקול המובנה לא נטען':''}.<br>לא שומעים כלום? בדקו שעוצמת <b>המדיה</b> פתוחה (לחצני הווליום בזמן השמעה) ושהטלפון לא על שקט.`}
-function gate(){const a=12+(Math.random()*8|0),b=13+(Math.random()*6|0);
-  dlgShow(`<p class="q">🔒 הגדרות להורים</p><p class="help">כדי להיכנס, פתרו: <b dir="ltr">${a} × ${b} = ?</b></p><input class="in" id="gin" inputmode="numeric" pattern="[0-9]*" autocomplete="off" dir="ltr" style="font:700 22px var(--fw)"><div class="two"><button class="btn green" id="gok">כניסה</button><button class="btn ghost" id="gno">ביטול</button></div>`);
-  const go=()=>{if(+$('#gin').value===a*b){dlgHide();openSettings()}else{$('#gin').value='';toast('לא מדויק 🙂 ההגדרות מיועדות להורים')}};
+/* parent lock for deleting words: stays open for 2 minutes while on the word list */
+var unlockedUntil=0;
+function parentOnly(fn){if(Date.now()<unlockedUntil)return fn();gate(()=>{unlockedUntil=Date.now()+120000;fn()},'🔒 מחיקה – רק להורים')}
+function gate(then,title){const a=12+(Math.random()*8|0),b=13+(Math.random()*6|0);
+  dlgShow(`<p class="q">${title||'🔒 הגדרות להורים'}</p><p class="help">כדי להיכנס, פתרו: <b dir="ltr">${a} × ${b} = ?</b></p><input class="in" id="gin" inputmode="numeric" pattern="[0-9]*" autocomplete="off" dir="ltr" style="font:700 22px var(--fw)"><div class="two"><button class="btn green" id="gok">כניסה</button><button class="btn ghost" id="gno">ביטול</button></div>`);
+  const go=()=>{if(+$('#gin').value===a*b){dlgHide();(then||openSettings)()}else{$('#gin').value='';toast('לא מדויק 🙂 זה מיועד להורים')}};
   $('#gok').onclick=go;$('#gno').onclick=dlgHide;$('#gin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{try{$('#gin').focus()}catch(e){}},60)}
 function openSettings(){const s=S.settings;
   $('#sheetin').innerHTML=`<div class="sh"><h2>⚙️ הגדרות הורים</h2><button class="ico" data-act="closeSheet" aria-label="סגירה">✕</button></div>
@@ -969,7 +990,7 @@ const ACT={
   cert(){go({kind:'cert',paint:pCert});setTimeout(confetti,150)},
   mute(){S.settings.mute=!S.settings.mute;save();updTop();if(!S.settings.mute)sfx('ok')},
   autoTgl(t){S.settings.auto=!S.settings.auto;save();t.textContent=`השמעה אוטומטית: ${S.settings.auto?'פועלת ✓':'כבויה'}`},
-  settings:gate, closeSheet,
+  settings:()=>gate(), closeSheet,
   kbswap(){const v=A?(A.v||($('#ansin')||{}).value||''):'';S.settings.kb=S.settings.kb==='custom'?'device':'custom';save();paint();
     if(A&&v){if(S.settings.kb==='custom'){A.v=v;updAns()}else{const i=$('#ansin');if(i){i.value=v;updMirror(v)}}}},
   eraser(t){erasing=!erasing;t.classList.toggle('on',erasing);document.querySelectorAll('.pen').forEach(p=>p.classList.toggle('on',!erasing&&p.dataset.pen===pen))},
@@ -979,7 +1000,7 @@ const ACT={
     const pad=$('#pad');if(pad){pad.innerHTML=revealHTML(img,A.w);const box=main.querySelector('.wordbox:not(.done)');if(box)box.classList.remove('closed');pad.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}},
   selfOk(){selfCheck(true)}, selfBad(){selfCheck(false)},
   add:addWords, spellMic,
-  reset(){ask('להתחיל רשימה חדשה? כל המילים, ההקלטות וההתקדמות יימחקו.','כן, רשימה חדשה').then(ok=>{if(!ok)return;recClear();S.words=[];S.name='';S.cert=null;S.setId=SET.id;S.tests=[];save();tab='list';render();const t=$('#oneEn');if(t)t.focus();toast('הרשימה נוקתה – מזינים את מילות השבוע ✍️')})},
+  reset(){parentOnly(()=>ask('להתחיל רשימה חדשה? כל המילים, ההקלטות וההתקדמות יימחקו.','כן, רשימה חדשה').then(ok=>{if(!ok)return;recClear();S.words=[];S.name='';S.cert=null;S.setId=SET.id;S.tests=[];save();tab='list';render();const t=$('#oneEn');if(t)t.focus();toast('הרשימה נוקתה – מזינים את מילות השבוע ✍️')}))},
   testVoice(){say('Hello! Ready for the dictation?',false);setTimeout(()=>{const v=$('#vstat');if(v)v.innerHTML=voiceStatus()},2600)},
   copyJson(){copy(backupJson())},
   copyText(){copy(S.words.map(w=>w.he?`${w.en} - ${w.he}`:w.en).join('\n'))},
@@ -1001,7 +1022,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(ds.play){playRec(ds.play,false);return}
   if(ds.unrec){recDel(ds.unrec);render();toast('ההקלטה נמחקה');return}
   if(ds.edit){editWord(ds.edit);return}
-  if(ds.del){recDel(ds.del);S.words=S.words.filter(w=>w.id!==ds.del);save();render();return}
+  if(ds.del){const id=ds.del;parentOnly(()=>{const w=byId(id);if(!w)return;ask(`למחוק את המילה ${w.en}?`,'כן, למחוק').then(ok=>{if(!ok)return;recDel(id);S.words=S.words.filter(x=>x.id!==id);save();render()})});return}
   if(ds.voice){S.settings.voice=ds.voice;if(ds.voice==='device'){ssBroken=false;brokeToast=false}save();t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));const v=$('#vstat');if(v)v.innerHTML=voiceStatus();return}
   if(ds.wt!==undefined){S.settings.wt=+ds.wt;save();if(!$('#sheet').hidden)openSettings();else render();return}
   if(ds.wp!==undefined){S.settings.wp=+ds.wp;save();if(!$('#sheet').hidden)openSettings();return}
@@ -1054,7 +1075,7 @@ function dailyTick(){
   refreshDaily()}
 function dailyCard(){const s=dailySec(),sp=+S.stats.speed||0;
   return `<section class="card dtcard"><div class="dtm">${dtmText()}</div><div class="dtb"><i id="dtbar" style="width:${Math.min(100,s/DAILY_GOAL*100)}%"></i></div>${weekHTML()}${S.stats.starDays?`<div class="small center">⭐ ${S.stats.starDays} ימים עם 10 דקות תרגול</div>`:''}${sp?`<div class="small center">⚡ בונוסי מהירות: ${sp}</div>`:''}<button class="stk" data-tab="stick">🏅 ${(S.badges||[]).length} מתוך ${BADGES.length} מדבקות באלבום · 🔥 ${streakNow()} ${streakNow()===1?'יום':'ימים'} ברצף</button></section>`}
-function vPath(){vPath0();if(!main.querySelector('.card'))return;main.insertAdjacentHTML('afterbegin',dailyCard());main.insertAdjacentHTML('beforeend','<button class="btn sky wide" data-act="sendMia" style="margin-top:10px">המשך במכשיר אחר / שלח למיה 📲</button>')}
+function vPath(){vPath0();if(!main.querySelector('.card'))return;main.querySelector('.hero').insertAdjacentHTML('afterend',dailyCard());main.insertAdjacentHTML('beforeend','<button class="btn sky wide" data-act="sendMia" style="margin-top:10px">המשך במכשיר אחר / שלח למיה 📲</button>')}
 
 /* ---- weekly stars and prize ---- */
 var PRIZE_GOAL=5,DOW=['א','ב','ג','ד','ה','ו','ש'];
