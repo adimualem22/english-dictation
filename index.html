@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>הכתבה בכיף</title>
+<title>הכתבה באנגלית</title>
 <meta name="theme-color" content="#7b5cff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="הכתבה בכיף">
-<meta name="application-name" content="הכתבה בכיף">
+<meta name="apple-mobile-web-app-title" content="הכתבה באנגלית">
+<meta name="application-name" content="הכתבה באנגלית">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -324,7 +324,7 @@ body.kbon .pad{margin-top:2px}
 <body>
 <header class="top">
   <div class="topin">
-    <div class="brand"><img src="icon.svg" width="34" height="34" alt="" style="border-radius:10px;box-shadow:0 0 0 2px #ffffff55;flex:none"><b>הכתבה בכיף</b></div>
+    <div class="brand"><img src="icon.svg" width="34" height="34" alt="" style="border-radius:10px;box-shadow:0 0 0 2px #ffffff55;flex:none"><b>הכתבה באנגלית</b></div>
     <div class="prog" aria-label="מילים שכבר יודעת"><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div>
     <button class="ico" id="muteBtn" data-act="mute" aria-label="צלילים">🔔</button>
     <button class="ico" data-act="settings" aria-label="הגדרות הורים">⚙️</button>
@@ -1140,7 +1140,7 @@ function importState(o){if(!o||o.app!=='hachtava'||!Array.isArray(o.words)||!o.w
   S.upd=+o.t||Date.now();saveQ()}
 async function sendToMia(){toast('מכין קישור… ⏳');let code;try{code=await encState()}catch(e){toast('לא הצלחתי להכין את הקישור 😕');return}
   LINK=HOME_URL+'#state='+code;
-  if(navigator.share){try{await navigator.share({title:'הכתבה בכיף',text:'ממשיכות להתאמן מאותה נקודה 🎯',url:LINK});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(navigator.share){try{await navigator.share({title:'הכתבה באנגלית',text:'ממשיכות להתאמן מאותה נקודה 🎯',url:LINK});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(LINK);toast('הקישור הועתק – אפשר להדביק בוואטסאפ 📲');return}catch(e){}
   dlgShow(`<p class="q">העתיקו את הקישור ושלחו אותו בוואטסאפ 📲</p><textarea id="lnk" rows="4" dir="ltr" readonly></textarea><div class="two"><a class="btn green" id="wa" target="_blank" rel="noopener">וואטסאפ</a><button class="btn ghost" id="dn">סגירה</button></div>`);
   $('#lnk').value=LINK;$('#lnk').onfocus=()=>$('#lnk').select();$('#wa').href='https://wa.me/?text='+encodeURIComponent(LINK);$('#dn').onclick=dlgHide;setTimeout(()=>{try{$('#lnk').select()}catch(e){}},50)}
